@@ -222,7 +222,7 @@
 
   /* credentials — professional digital-badge / certificate style:
      dark navy credential card, badge seal left, issuer + earner + inset
-     detail table + solid verify button (Zahid Ullah portfolio style) */
+     detail table + solid verify button */
   .creds{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
   .cred{position:relative;overflow:hidden;border-radius:10px;padding:24px 24px 22px;
     display:grid;grid-template-columns:124px 1fr;column-gap:20px;align-content:start;text-align:left;
@@ -436,6 +436,144 @@
     .portrait{padding:30px 18px 0}
     .portrait img{width:min(90%,340px);object-fit:contain;margin-top:4px}
   }
+
+  /* ===== Compact certifications (reference style, own content) ===== */
+  .cred-filters{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:4px 0 22px}
+  .cred-filter{font-family:"Manrope",sans-serif;font-weight:700;font-size:14px;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:9px;padding:9px 18px;min-height:42px;cursor:pointer}
+  .cred-filter:hover{color:var(--ink);border-color:var(--cyan)}
+  .cred-filter[aria-pressed="true"]{background:#38bdf8;border-color:#38bdf8;color:#032a3f}
+  .creds{grid-template-columns:repeat(3,1fr);gap:14px}
+  .cred{display:flex;flex-direction:column;padding:0 18px 18px;border-radius:14px}
+  .cred[hidden]{display:none}
+  .cred::before{display:none}
+  .cred-top{margin:0 -18px 0;padding:13px 18px 11px}
+  .seal-wrap{align-self:stretch;width:auto;height:104px;margin:0 -18px 14px;display:grid;place-items:center;
+    background:radial-gradient(240px 120px at 50% 0%,rgba(34,211,238,.20),transparent 70%),linear-gradient(170deg,#10345c,#081f3a);
+    border-bottom:1px solid var(--line-soft)}
+  .seal-wrap::after{display:none}
+  .cred .medal{width:88px;height:88px}
+  .cred .issuer{margin:0 0 6px}
+  .cred h3{font-size:17.5px;margin-bottom:5px}
+  .earner{font-size:12.5px;margin-bottom:7px}
+  .cred p{font-size:13.8px;line-height:1.55}
+  .cred-meta{margin:14px 0 13px;padding:4px 12px}
+  .cred-meta div{padding:6px 0}
+  .cred-meta span{font-size:9.5px}
+  .cred-meta b{font-size:12.5px}
+  .verify-btn,.progress-track{margin-top:auto}
+  .verify-btn{min-height:42px;font-size:13.5px}
+  .progress-track{min-height:42px;padding:8px 12px}
+  @media (max-width:1020px){.creds{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){
+    .creds{grid-template-columns:1fr}
+    .seal-wrap{height:92px}.cred .medal{width:78px;height:78px}
+    .cred-filters{justify-content:flex-start}
+    .cred-filter{padding:8px 14px;font-size:13.5px}
+  }
+
+  /* ===== Contact: centred card, copy-email + mailto form ===== */
+  .contact{margin:74px 0 0;background:none;border:none;border-radius:0;padding:0}
+  .contact-head{text-align:center;max-width:46em;margin:0 auto 30px}
+  .contact-head .tag{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+  .contact-head h2{font-size:clamp(30px,4vw,40px);font-weight:800;margin:10px 0 12px}
+  .contact-head p{color:var(--muted);font-size:17px}
+  .msg-card{max-width:840px;margin:0 auto;background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-top:2px solid var(--cyan);border-radius:16px;padding:32px 34px 30px;
+    box-shadow:0 30px 60px -34px rgba(0,0,0,.8)}
+  .msg-card h3{font-size:21px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px}
+  .msg-card .msg-sub{text-align:center;color:var(--muted);margin:9px 0 20px;font-size:15px}
+  .email-pill{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;
+    width:fit-content;max-width:100%;margin:0 auto 26px;padding:7px 8px 7px 16px;
+    border:1px solid rgba(34,211,238,.5);border-radius:10px;background:rgba(4,20,38,.55)}
+  .email-pill a{font-family:"JetBrains Mono",monospace;font-size:14.5px;font-weight:700;word-break:break-all}
+  .email-pill button{background:#38bdf8;color:#032a3f;border:none;border-radius:7px;padding:9px 15px;
+    font-family:"Manrope",sans-serif;font-weight:800;font-size:13.5px;cursor:pointer;min-height:38px;white-space:nowrap}
+  .email-pill button:hover{background:#67e8f9}
+  .msg-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .msg-form .full{grid-column:1/-1}
+  .msg-form label{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+  .msg-form input,.msg-form textarea{width:100%;background:rgba(16,52,92,.65);border:1px solid var(--line-soft);
+    border-radius:9px;color:var(--ink);font-family:"Manrope",sans-serif;font-size:15.5px;padding:13px 15px;min-height:50px}
+  .msg-form textarea{min-height:128px;resize:vertical;line-height:1.55}
+  .msg-form input::placeholder,.msg-form textarea::placeholder{color:#7fa3bd}
+  .msg-form input:focus,.msg-form textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
+  .send-btn{grid-column:1/-1;min-height:54px;border:none;border-radius:10px;cursor:pointer;
+    background:linear-gradient(135deg,#38bdf8,#22d3ee);color:#032a3f;
+    font-family:"Manrope",sans-serif;font-size:16.5px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px}
+  .send-btn:hover{background:#67e8f9}
+  .msg-note{grid-column:1/-1;text-align:center;color:var(--faint);font-size:13px;margin-top:-4px}
+  .quick-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  .quick-links a,.quick-links span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-soft);
+    background:var(--panel);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;color:var(--muted);min-height:42px}
+  .quick-links a:hover{color:var(--cyan);border-color:var(--cyan);text-decoration:none}
+  @media (max-width:620px){
+    .msg-card{padding:26px 20px 24px}
+    .msg-form{grid-template-columns:1fr}
+    .email-pill{flex-direction:column;padding:13px 14px;border-radius:12px}
+    .email-pill a{font-size:13px;text-align:center}
+  }
+
+  /* ===== Rich footer ===== */
+  footer.rich{margin-top:78px;padding:0 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,rgba(10,39,72,.55),#041426);border-top:1px solid var(--line)}
+  .foot-status{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:24px 0 6px}
+  .foot-status .live{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(34,211,238,.45);
+    border-radius:999px;padding:8px 16px;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);background:rgba(34,211,238,.07)}
+  .foot-status .live i{width:8px;height:8px;border-radius:50%;background:#34d399;display:block}
+  .to-top{border:1px solid var(--line-soft);background:var(--panel);color:var(--muted);border-radius:9px;
+    padding:10px 17px;font-weight:700;font-size:14px;min-height:42px;display:inline-flex;align-items:center}
+  .to-top:hover{color:var(--cyan);border-color:var(--cyan);text-decoration:none}
+  .foot-grid{display:grid;grid-template-columns:1.35fr .85fr 1.05fr 1.1fr;gap:38px;padding:38px 0 34px}
+  .foot-brand .root{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--blue)}
+  .foot-brand h3{font-size:27px;font-weight:800;margin:13px 0 9px}
+  .foot-brand .roles{color:var(--cyan);font-weight:800;font-size:15px;line-height:1.55}
+  .foot-brand p{color:var(--muted);font-size:14.8px;margin-top:12px;max-width:27em}
+  .foot-social{display:flex;gap:10px;margin-top:20px}
+  .foot-social a{width:44px;height:44px;border:1px solid var(--line-soft);border-radius:10px;background:var(--panel);
+    display:grid;place-items:center;color:var(--muted)}
+  .foot-social a:hover{color:var(--cyan);border-color:var(--cyan);text-decoration:none}
+  .foot-col h4{margin:2px 0 18px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+    display:flex;align-items:center;gap:12px}
+  .foot-col h4::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .foot-col li a{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    color:var(--muted);font-weight:600;font-size:15px;padding:7px 0;min-height:38px}
+  .foot-col li a:hover{color:var(--cyan);text-decoration:none}
+  .foot-col .repo-tag{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:var(--blue);
+    border:1px solid rgba(56,189,248,.4);border-radius:6px;padding:3px 9px;white-space:nowrap}
+  .spec-box{border:1px solid var(--line-soft);border-radius:12px;background:rgba(4,20,38,.65);padding:17px 18px}
+  .spec-box .spec-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--blue);
+    padding-bottom:12px;border-bottom:1px dashed var(--line-soft);margin-bottom:6px}
+  .spec-box .spec-head b{color:var(--cyan)}
+  .spec-box dl{margin:0}
+  .spec-box dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-size:13.5px}
+  .spec-box dt{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--faint);padding-top:2px;white-space:nowrap}
+  .spec-box dd{margin:0;text-align:right;font-weight:700;color:#d7ecfb}
+  .spec-box dd.ok{color:#34d399}
+  .foot-bottom{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between;
+    border-top:1px solid var(--line-soft);padding-top:22px;color:var(--faint);font-size:13.8px}
+  .foot-bottom .honest{border:1px solid var(--line-soft);border-radius:8px;padding:7px 14px;
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}
+  .foot-bottom .honest i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;margin-right:8px}
+  @media (max-width:1020px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){
+    .foot-grid{grid-template-columns:1fr;gap:30px;padding:30px 0 26px}
+    .foot-status{justify-content:flex-start}
+    .foot-bottom{flex-direction:column;align-items:flex-start}
+  }
+
+  .email-link{display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font-weight:800;
+    border:1px solid rgba(34,211,238,.55);background:rgba(34,211,238,.10);border-radius:999px;
+    padding:6px 14px 6px 11px;min-height:36px;word-break:break-all}
+  .email-link:hover{background:rgba(34,211,238,.20);text-decoration:none}
+  .foot-brand .email-link{margin-top:16px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -480,7 +618,7 @@
         </div>
         <div class="hero-meta">
           <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Peshawar, Pakistan</span>
-          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>rehmankhankhalilets1@gmail.com</span>
+          <a class="email-link" href="mailto:rehmankhankhalilets1@gmail.com" aria-label="Email Abdur Rehman Khalil at rehmankhankhalilets1@gmail.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>rehmankhankhalilets1@gmail.com</a>
           <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+92 333 9987901</span>
         </div>
       </div>
@@ -520,13 +658,19 @@
   <!-- CREDENTIALS -->
   <section id="credentials">
     <div class="sec-head">
-      <span class="tag">Badges &amp; certifications</span>
-      <h2>Professional badges, honestly labelled</h2>
-      <p>Earned credentials carry a verify link. Anything still underway is marked in progress — nothing here is claimed before it is finished.</p>
+      <span class="tag">Verified credentials</span>
+      <h2>Certifications &amp; Training</h2>
+      <p>Earned credentials carry a verify link. Anything still underway is clearly marked in progress — nothing here is claimed before it is finished.</p>
+    </div>
+    <div class="cred-filters" role="group" aria-label="Filter certifications">
+      <button type="button" class="cred-filter" data-cred-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="cred-filter" data-cred-filter="earned" aria-pressed="false">Earned</button>
+      <button type="button" class="cred-filter" data-cred-filter="progress" aria-pressed="false">In Progress</button>
+      <button type="button" class="cred-filter" data-cred-filter="training" aria-pressed="false">Training</button>
     </div>
     <div class="creds">
 
-      <article class="cred earned">
+      <article class="cred earned" data-cat="earned">
         <div class="cred-top"><span class="issuer-mark"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>CISCO<small>Networking Academy</small></span></span><span class="pill">✓ Earned</span></div>
         <div class="seal-wrap"><svg class="medal" viewBox="0 0 120 120" role="img" aria-label="CISCO NETWORKING ACADEMY • VERIFIED • badge seal">
           <defs>
@@ -559,7 +703,7 @@
         <a class="verify-btn" href="https://www.credly.com/badges/8a61cd61-30ea-419c-8034-2310c2ca0e7a" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8z"/><path d="m9 11.6 2.2 2.2 4.2-4.2"/></svg> Verify on Credly</a>
       </article>
 
-      <article class="cred earned">
+      <article class="cred earned" data-cat="earned">
         <div class="cred-top"><span class="issuer-mark"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>CISCO<small>Networking Academy</small></span></span><span class="pill">✓ Earned</span></div>
         <div class="seal-wrap"><svg class="medal" viewBox="0 0 120 120" role="img" aria-label="CISCO NETWORKING ACADEMY • CERTIFICATE • badge seal">
           <defs>
@@ -592,7 +736,7 @@
         <a class="verify-btn ghost" href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8z"/><path d="m9 11.6 2.2 2.2 4.2-4.2"/></svg> View on LinkedIn</a>
       </article>
 
-      <article class="cred progress">
+      <article class="cred progress" data-cat="progress">
         <div class="cred-top"><span class="issuer-mark"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>CISCO<small>Networking Academy</small></span></span><span class="pill blue">◐ In progress</span></div>
         <div class="seal-wrap"><svg class="medal" viewBox="0 0 120 120" role="img" aria-label="CISCO NETWORKING ACADEMY • IN PROGRESS • badge seal">
           <defs>
@@ -625,7 +769,7 @@
         <div class="progress-track" aria-label="Networking Basics is in progress, not yet earned"><span>In progress — not yet earned</span><div class="bar"><i></i></div></div>
       </article>
 
-      <article class="cred progress">
+      <article class="cred progress" data-cat="progress">
         <div class="cred-top"><span class="issuer-mark"><span class="shield-dot" aria-hidden="true">◎</span><span>CEH<small>Self-study · Nethome practical</small></span></span><span class="pill blue">◐ In progress</span></div>
         <div class="seal-wrap"><svg class="medal" viewBox="0 0 120 120" role="img" aria-label="CEH • SELF-STUDY • NETHOME PRACTICAL • badge seal">
           <defs>
@@ -658,7 +802,7 @@
         <div class="progress-track" aria-label="CEH study is in progress, not yet earned"><span>In progress — not yet earned</span><div class="bar"><i></i></div></div>
       </article>
 
-      <article class="cred progress">
+      <article class="cred progress" data-cat="training progress">
         <div class="cred-top"><span class="issuer-mark"><span class="shield-dot" aria-hidden="true">N</span><span>NETHOME<small>Solutions · Peshawar</small></span></span><span class="pill blue">◐ In training</span></div>
         <div class="seal-wrap"><svg class="medal" viewBox="0 0 120 120" role="img" aria-label="NETHOME SOLUTIONS • SOC ANALYST • badge seal">
           <defs>
@@ -691,7 +835,7 @@
         <div class="progress-track" aria-label="SOC Analyst training is in progress, not yet earned"><span>In training — not yet earned</span><div class="bar"><i></i></div></div>
       </article>
 
-      <article class="cred progress">
+      <article class="cred progress" data-cat="training progress">
         <div class="cred-top"><span class="issuer-mark"><span class="shield-dot" aria-hidden="true">N</span><span>NETHOME<small>Solutions · Peshawar</small></span></span><span class="pill blue">◐ In progress</span></div>
         <div class="seal-wrap"><svg class="medal" viewBox="0 0 120 120" role="img" aria-label="NETHOME SOLUTIONS • CCNA TRAINING • badge seal">
           <defs>
@@ -1009,55 +1153,129 @@ win-server\admin</pre>
   </section>
 
   <!-- CONTACT -->
-  <div class="contact" id="contact">
-    <div class="contact-grid">
-      <div>
-        <h2>Open to junior SOC opportunities &amp; mentorship</h2>
-        <p class="lead">If you are hiring for an entry-level SOC role, running a security team that mentors career changers, or simply want to talk networking — I would be glad to hear from you.</p>
-        <div class="cta">
-          <a class="btn btn-solid" href="Abdur_Rehman_Khalil_CV.pdf" download="Abdur_Rehman_Khalil_CV.pdf" type="application/pdf" data-cv-download>Download my CV</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+  <section class="contact" id="contact">
+    <div class="contact-head">
+      <span class="tag">Get in touch</span>
+      <h2>Contact</h2>
+      <p>Open to <strong>SOC Analyst Trainee</strong>, <strong>Junior SOC Analyst</strong> and <strong>Cybersecurity Intern</strong> roles, and to mentorship from security professionals. Based in Peshawar, Pakistan.</p>
+    </div>
+
+    <div class="msg-card">
+      <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg> Send a Message</h3>
+      <p class="msg-sub">Have an opportunity or inquiry? Email me directly, or use the form below.</p>
+
+      <div class="email-pill">
+        <a href="mailto:rehmankhankhalilets1@gmail.com">rehmankhankhalilets1@gmail.com</a>
+        <button type="button" id="copyEmail">Copy Email</button>
+      </div>
+
+      <form class="msg-form" id="msgForm">
+        <div>
+          <label for="msgName">Your name</label>
+          <input id="msgName" name="name" type="text" placeholder="e.g. Alex Mercer" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="msgEmail">Your email</label>
+          <input id="msgEmail" name="email" type="email" placeholder="e.g. alex@example.com" autocomplete="email" required />
+        </div>
+        <div class="full">
+          <label for="msgSubject">Subject</label>
+          <input id="msgSubject" name="subject" type="text" placeholder="e.g. Junior SOC Analyst role / Mentorship" />
+        </div>
+        <div class="full">
+          <label for="msgBody">Message</label>
+          <textarea id="msgBody" name="message" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button class="send-btn" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+          Send Message
+        </button>
+        <p class="msg-note">This opens your email app with the message ready to send to <a href="mailto:rehmankhankhalilets1@gmail.com">rehmankhankhalilets1@gmail.com</a>.</p>
+      </form>
+    </div>
+
+    <div class="quick-links">
+      <a href="mailto:rehmankhankhalilets1@gmail.com">✉ rehmankhankhalilets1@gmail.com</a>
+      <a href="tel:+923339987901">+92 333 9987901</a>
+      <a href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/abdur-rehman-khalil" target="_blank" rel="noopener">GitHub</a>
+      <a href="Abdur_Rehman_Khalil_CV.pdf" download="Abdur_Rehman_Khalil_CV.pdf" type="application/pdf" data-cv-download>Download CV (PDF)</a>
+      <span>Peshawar, Pakistan</span>
+    </div>
+  </section>
+</main>
+
+<footer class="rich">
+  <div class="wrap">
+    <div class="foot-status">
+      <span class="live"><i></i> Open to SOC opportunities · Peshawar, Pakistan</span>
+      <a class="to-top" href="#top">↑ Return to Top</a>
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="root">[ ARK // SOC JOURNEY ]</span>
+        <h3>Abdur Rehman Khalil</h3>
+        <div class="roles">Aspiring SOC Analyst • HR Operations Background</div>
+        <p>MBA and BBA (Hons), University of Peshawar. Supervisor, HR Operations at PTCL (2023–2026), now in CCNA, CEH and SOC Analyst training at Nethome Solutions — with every lab documented publicly.</p>
+        <a class="email-link" href="mailto:rehmankhankhalilets1@gmail.com">✉ rehmankhankhalilets1@gmail.com</a>
+        <div class="foot-social">
+          <a href="https://github.com/abdur-rehman-khalil" target="_blank" rel="noopener" aria-label="GitHub profile"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4-5 3.4-8.4 4.6"/></svg></a>
+          <a href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></a>
+          <a href="mailto:rehmankhankhalilets1@gmail.com" aria-label="Email rehmankhankhalilets1@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a href="Abdur_Rehman_Khalil_CV.pdf" download="Abdur_Rehman_Khalil_CV.pdf" type="application/pdf" data-cv-download aria-label="Download CV as PDF"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg></a>
         </div>
       </div>
-      <div class="clist">
-        <div class="crow">
-          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span>
-          <span><small>Email</small><b>rehmankhankhalilets1@gmail.com</b></span>
-          <button type="button" id="copyEmail">Copy</button>
-        </div>
-        <a class="crow" href="tel:+923339987901">
-          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
-          <span><small>Phone / WhatsApp</small><b>+92 333 9987901</b></span>
-        </a>
-        <a class="crow" href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/" target="_blank" rel="noopener">
-          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#22d3ee"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></span>
-          <span><small>LinkedIn</small><b>abdur-rehman-khalil-885099283</b></span>
-        </a>
-        <a class="crow" href="https://github.com/abdur-rehman-khalil" target="_blank" rel="noopener">
-          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4-5 3.4-8.4 4.6"/></svg></span>
-          <span><small>GitHub</small><b>github.com/abdur-rehman-khalil</b></span>
-        </a>
-        <div class="crow">
-          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span><small>Location</small><b>Peshawar, Pakistan</b></span>
+
+      <nav class="foot-col" aria-label="Footer navigation">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#credentials">→ Certifications</a></li>
+          <li><a href="#labs">→ Hands-on Labs</a></li>
+          <li><a href="#journey">→ Journey</a></li>
+          <li><a href="#experience">→ Experience &amp; Education</a></li>
+          <li><a href="#skills">→ Skills</a></li>
+          <li><a href="#roadmap">→ Roadmap</a></li>
+          <li><a href="#contact">→ Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot-col">
+        <h4>Profiles &amp; Work</h4>
+        <ul>
+          <li><a href="https://github.com/abdur-rehman-khalil/abdur-rehman-khalil.github.io" target="_blank" rel="noopener"><span>Portfolio Website</span><span class="repo-tag">GitHub</span></a></li>
+          <li><a href="https://github.com/abdur-rehman-khalil" target="_blank" rel="noopener"><span>GitHub Profile</span><span class="repo-tag">Code</span></a></li>
+          <li><a href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/recent-activity/all/" target="_blank" rel="noopener"><span>Lab Write-ups</span><span class="repo-tag">LinkedIn</span></a></li>
+          <li><a href="https://www.credly.com/badges/8a61cd61-30ea-419c-8034-2310c2ca0e7a" target="_blank" rel="noopener"><span>Cisco Badge</span><span class="repo-tag">Credly</span></a></li>
+          <li><a href="Abdur_Rehman_Khalil_CV.pdf" download="Abdur_Rehman_Khalil_CV.pdf" type="application/pdf" data-cv-download><span>Curriculum Vitae</span><span class="repo-tag">PDF</span></a></li>
+          <li><a href="mailto:rehmankhankhalilets1@gmail.com"><span>Email Me</span><span class="repo-tag">Direct</span></a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Profile Status</h4>
+        <div class="spec-box">
+          <div class="spec-head"><span>ARK // PROFILE</span><b>• OPEN</b></div>
+          <dl>
+            <div><dt>Location</dt><dd>Peshawar, Pakistan</dd></div>
+            <div><dt>Training</dt><dd>Nethome Solutions</dd></div>
+            <div><dt>Focus</dt><dd>CCNA · CEH · SOC</dd></div>
+            <div><dt>Earned</dt><dd>2 Cisco credentials</dd></div>
+            <div><dt>Target</dt><dd>Junior SOC roles</dd></div>
+            <div><dt>Status</dt><dd class="ok">Open to opportunities</dd></div>
+          </dl>
         </div>
       </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Abdur Rehman Khalil. All rights reserved.</span>
+      <span class="honest"><i></i>Honest credentials · Earned vs in-progress, labelled</span>
+      <span>Portfolio: <a href="https://abdur-rehman-khalil.github.io/" target="_blank" rel="noopener">abdur-rehman-khalil.github.io</a></span>
     </div>
   </div>
+</footer>
 
-  <footer>
-    <div class="foot-in">
-      <span>© 2026 Abdur Rehman Khalil — Aspiring SOC Analyst, Peshawar, Pakistan</span>
-      <span class="foot-links">
-        <a href="#labs">Labs</a>
-        <a href="#credentials">Credentials</a>
-        <a href="Abdur_Rehman_Khalil_CV.pdf" download="Abdur_Rehman_Khalil_CV.pdf" type="application/pdf" data-cv-download>CV (PDF)</a>
-        <a href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/abdur-rehman-khalil" target="_blank" rel="noopener">GitHub</a>
-      </span>
-    </div>
-  </footer>
-</main>
 
 <script>
   (function () {
@@ -1073,8 +1291,8 @@ win-server\admin</pre>
     btn.addEventListener('click', function () {
       var email = 'rehmankhankhalilets1@gmail.com';
       function done() {
-        btn.textContent = 'Copied';
-        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+        btn.textContent = 'Copied ✓';
+        setTimeout(function () { btn.textContent = 'Copy Email'; }, 2000);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(done, function () { btn.textContent = email; });
@@ -1086,6 +1304,41 @@ win-server\admin</pre>
         try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = email; }
         document.body.removeChild(ta);
       }
+    });
+  })();
+
+  (function () {
+    var buttons = document.querySelectorAll('[data-cred-filter]');
+    var cards = document.querySelectorAll('.cred[data-cat]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        var f = this.getAttribute('data-cred-filter');
+        for (var j = 0; j < buttons.length; j++) {
+          buttons[j].setAttribute('aria-pressed', buttons[j] === this ? 'true' : 'false');
+        }
+        for (var k = 0; k < cards.length; k++) {
+          var cats = cards[k].getAttribute('data-cat').split(' ');
+          cards[k].hidden = !(f === 'all' || cats.indexOf(f) !== -1);
+        }
+      });
+    }
+  })();
+  (function () {
+    var form = document.getElementById('msgForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('msgName').value.trim();
+      var email = document.getElementById('msgEmail').value.trim();
+      var subject = document.getElementById('msgSubject').value.trim() || 'Message from your portfolio website';
+      var message = document.getElementById('msgBody').value.trim();
+      var body = message + '\n\n— ' + name + (email ? ' (' + email + ')' : '');
+      var link = document.createElement('a');
+      link.href = 'mailto:rehmankhankhalilets1@gmail.com?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     });
   })();
 </script>
