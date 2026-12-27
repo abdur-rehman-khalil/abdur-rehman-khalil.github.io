@@ -1287,9 +1287,12 @@
     .foot-grid{gap:44px}
   }
   @media (min-width:1021px){
-    /* certificates: clean three-by-two grid filling the container */
-    .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .cred{flex:none;max-width:none}
+    /* certificates: four equal cards in one row filling the container,
+       remaining certificates aligned in the next row — no stretching,
+       same edges and gaps as every other section. Tablet stays two
+       across and phone one across (rules above). */
+    .creds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .cred{flex:none;max-width:none;min-width:0}
   }
   @media (min-width:1101px){
     .road{grid-template-columns:repeat(4,1fr)}
