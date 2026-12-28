@@ -1707,7 +1707,7 @@
     letter-spacing:.18em;text-transform:uppercase;margin:34px 0 16px}
   .spot-label.earned-label{color:#2ee6a8}
   .spot-label.progress-label{color:#f5b301;margin-top:46px}
-  .spot-earned-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  .spot-earned-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
   .spot-earned{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);
     column-gap:28px;align-items:center;padding:34px 34px 30px;border-radius:18px;
     background:radial-gradient(420px 220px at 8% 0%,rgba(34,211,238,.13),transparent 62%),
@@ -1862,7 +1862,7 @@
         <div class="hero-proof" aria-label="Current training summary">
           <div class="proof-top">
             <span class="proof-title">Current training</span>
-            <a class="proof-earned" href="#credentials">✓ 2 Cisco credentials earned →</a>
+            <a class="proof-earned" href="#credentials">✓ 3 Cisco credentials earned →</a>
           </div>
           <div class="proof-row">
             <strong>CCNA Training</strong>
@@ -1958,20 +1958,16 @@
           <span class="spot-earned-pill">&#10003; Earned</span>
         </div>
       </article>
+      <article class="spot-earned">
+        <div class="spot-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></div>
+        <div class="spot-earned-body"><h3>Networking Basics</h3><p class="spot-issuer">Cisco Networking Academy · 28 Dec 2026</p></div>
+        <div class="spot-actions"><a class="spot-verify" href="https://www.credly.com/badges/3df0fdf3-52d9-49f6-be44-3c8b9b5ced58" target="_blank" rel="noopener">Verify on Credly</a><span class="spot-earned-pill">&#10003; Earned</span></div>
+      </article>
+
     </div>
 
     <h3 class="spot-label progress-label">In Progress</h3>
     <div class="spot-progress-grid">
-      <article class="spot-progress">
-        <div class="spot-progress-top">
-          <div class="spot-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>
-          </div>
-          <span class="spot-progress-pill">In Progress</span>
-        </div>
-        <h3>Networking Basics</h3>
-        <p class="spot-sub">Cisco Networking Academy</p>
-      </article>
 
       <article class="spot-progress">
         <div class="spot-progress-top">
@@ -2194,7 +2190,7 @@ win-server\admin</pre>
       <article class="step">
         <span class="no">STEP 01</span>
         <h3>Networking Depth</h3>
-        <p>Finish Networking Basics while CCNA training is in progress at Nethome Solutions — routing, switching and subnetting with weekly practical labs.</p>
+        <p>Networking Basics completed; CCNA training is in progress at Nethome Solutions — routing, switching and subnetting with weekly practical labs.</p>
         <span class="where">● Now</span>
       </article>
       <article class="step">
@@ -2484,13 +2480,13 @@ win-server\admin</pre>
         html: '<p><strong>Earned:</strong> Introduction to Cybersecurity from Cisco Networking Academy, with a publicly verifiable digital badge on Credly.</p>' +
           actions([['Verify on Credly', credly, ext], ['See credentials', '#credentials']]) },
       { keys: ['networking basics'],
-        html: '<p><strong>Networking Basics</strong> (Cisco Networking Academy) is currently in progress \u2014 including the OSI model \u2014 building the base alongside CCNA training at Nethome Solutions. It is not yet earned.</p>' +
+        html: '<p><strong>Earned:</strong> Networking Basics from Cisco Networking Academy, completed 28 December 2026, verified on Credly.</p>' +
           actions([['See credentials', '#credentials']]) },
       { keys: ['certification', 'certificate', 'credential', 'badge', 'earned', 'qualified', 'qualification'],
-        html: '<p><strong>Earned (2 Cisco credentials):</strong></p><ul>' +
+        html: '<p><strong>Earned (3 Cisco credentials):</strong></p><ul>' +
           '<li>Introduction to Cybersecurity \u2014 Cisco, verified on Credly</li>' +
-          '<li>Getting Started with Cisco Packet Tracer \u2014 Cisco certificate, verifiable on LinkedIn</li></ul>' +
-          '<p><strong>In progress, not yet earned:</strong> Networking Basics, CCNA training, CEH theory through Cisco with practical practice at Nethome Solutions, and SOC Analyst training at Nethome Solutions.</p>' +
+          '<li>Getting Started with Cisco Packet Tracer \u2014 Cisco certificate, verifiable on LinkedIn</li><li>Networking Basics \u2014 Cisco, verified on Credly</li></ul>' +
+          '<p><strong>In progress, not yet earned:</strong> CCNA training, CEH theory through Cisco with practical practice at Nethome Solutions, and SOC Analyst training at Nethome Solutions.</p>' +
           actions([['Verify on Credly', credly, ext], ['See all credentials', '#credentials']]) },
       { keys: ['in progress', 'currently studying', 'currently learning', 'studying now', 'training'],
         html: '<p>Right now he is in:</p><ul>' +
@@ -2546,7 +2542,7 @@ win-server\admin</pre>
         html: '<p>His GitHub profile is here:</p>' + actions([['Open GitHub', github, ext]]) },
       { keys: ['roadmap', 'plan', 'next step', 'future', 'goal', 'security+', 'security plus'],
         html: '<p>His roadmap, in order:</p><ul>' +
-          '<li><strong>Now:</strong> networking depth (Networking Basics + CCNA training) and daily Linux practice</li>' +
+          '<li><strong>Now:</strong> networking depth (CCNA training) and daily Linux practice</li>' +
           '<li><strong>In progress:</strong> SOC fundamentals \u2014 alert triage, log analysis, incident handling</li>' +
           '<li><strong>Later:</strong> complete CEH, then CompTIA Security+, and junior SOC applications in the Gulf</li></ul>' +
           actions([['See roadmap', '#roadmap']]) },
