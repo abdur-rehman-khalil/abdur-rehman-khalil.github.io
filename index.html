@@ -2831,3 +2831,23 @@ order.forEach(function(o){var a=by(o[0]);if(a){relabel(a,o[1]);grid.appendChild(
 if(o[0].indexOf('Kali')===0){var links=a.querySelector('.links');if(!links){links=document.createElement('div');links.className='links';a.appendChild(links)}if(!links.textContent.match(/kali-linux-lab/)){var g=document.createElement('a');g.href='https://github.com/abdur-rehman-khalil/kali-linux-lab';g.textContent='GitHub \u2197';g.target='_blank';g.rel='noopener';links.appendChild(g);}}}});
 })();
 </script>
+
+<!-- NVIDIA card fix -->
+<script>
+(function(){
+document.querySelectorAll('#credentials article').forEach(function(card){
+var h=card.querySelector('h3');
+if(!h||h.textContent.indexOf('NVIDIA AI for All')<0)return;
+var badge=card.querySelector('.spot-badge');
+if(badge){badge.innerHTML='<span style="color:#76B900;font-weight:800;letter-spacing:.08em;font-size:15px">NVIDIA</span>';badge.setAttribute('aria-label','NVIDIA');}
+var old=card.querySelector('.spot-verify');
+if(old&&!card.querySelector('.nvidia-verify')){
+var wrap=document.createElement('div');
+wrap.className='nvidia-verify';
+wrap.style.cssText='display:flex;flex-wrap:wrap;gap:8px;max-width:100%';
+wrap.innerHTML='<a class="spot-verify" href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/details/certifications/" target="_blank" rel="noopener noreferrer" aria-label="Verify the NVIDIA AI for All certificate on LinkedIn">Verify on LinkedIn</a><a class="spot-verify" href="https://learn.nvidia.com/my-learning" target="_blank" rel="noopener noreferrer" aria-label="Verify the NVIDIA AI for All certificate on NVIDIA">Verify on NVIDIA</a>';
+old.parentNode.replaceChild(wrap,old);
+}
+});
+})();
+</script>
