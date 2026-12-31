@@ -2818,3 +2818,16 @@ order.forEach(function(name,i){var a=byTitle(name); if(!a)return; relabel(a,'LAB
 if(name==='Kali Linux Lab'){var links=$('.links',a); if(links&&!links.textContent.match(/kali-linux-lab/)){var g=document.createElement('a'); g.href='https://github.com/abdur-rehman-khalil/kali-linux-lab'; g.textContent='GitHub \u2197'; g.target='_blank'; g.rel='noopener'; links.appendChild(g);}}});
 })();
 </script>
+
+<script>
+(function(){var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+$$('#credentials article').forEach(function(a){var h=a.querySelector('h3');if(h&&h.textContent.indexOf('NVIDIA AI for All')>-1){$$('a',a).forEach(function(l){l.removeAttribute('href');l.removeAttribute('target');l.textContent='Certificate of Completion \u2713'});}});
+var grid=document.getElementById('labsGrid');if(!grid)return;
+var arts=$$('article.project');
+function by(t){return arts.filter(function(a){var h=a.querySelector('h3');return h&&h.textContent.indexOf(t)>-1})[0]}
+function relabel(a,label){var k=a.querySelector('.kind');if(!k)return;var p=k.textContent.split('\u00b7');k.textContent=label+(p.length>1?' \u00b7 '+p.slice(1).join('\u00b7').trim():'')}
+var order=[['Kali Linux Home Lab','LAB 01'],['Network Connectivity Troubleshooting','LAB 02'],['IT-PSR','LAB 03'],['Windows Server','LAB 04'],['CCNA Router CLI','LAB 05']];
+order.forEach(function(o){var a=by(o[0]);if(a){relabel(a,o[1]);grid.appendChild(a);
+if(o[0].indexOf('Kali')===0){var links=a.querySelector('.links');if(!links){links=document.createElement('div');links.className='links';a.appendChild(links)}if(!links.textContent.match(/kali-linux-lab/)){var g=document.createElement('a');g.href='https://github.com/abdur-rehman-khalil/kali-linux-lab';g.textContent='GitHub \u2197';g.target='_blank';g.rel='noopener';links.appendChild(g);}}}});
+})();
+</script>
