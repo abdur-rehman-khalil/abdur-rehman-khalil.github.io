@@ -2895,3 +2895,34 @@ cs.appendChild(item);
 </script>
 <script>(function(){var u='soc_siem_fixed_final.jpg';document.querySelectorAll('article').forEach(function(a){if(a.textContent.indexOf('HOME SOC DASHBOARD')<0)return;a.querySelectorAll('img').forEach(function(i){i.src=u;});a.querySelectorAll('[data-lightbox]').forEach(function(b){b.setAttribute('data-lightbox',u);});});})();</script>
 </script>
+
+<!-- Earned certificates: professional writing, matched to In Progress cards -->
+<style>
+#credentials .spot-earned-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+#credentials .spot-earned{display:flex;flex-direction:column;align-items:stretch;height:100%;padding:28px 26px 26px;border:1px solid rgba(103,232,249,.22);border-radius:24px;background:radial-gradient(480px 260px at 18% -10%,rgba(52,211,153,.12),transparent 62%),linear-gradient(165deg,rgba(18,30,54,.88),rgba(7,13,26,.94));box-shadow:0 22px 50px rgba(0,0,0,.30)}
+#credentials .spot-earned:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.45)}
+#credentials .spot-badge{width:72px;height:72px;flex:0 0 72px;align-self:flex-start;margin:0 0 24px;border-radius:20px}
+#credentials .spot-badge svg{width:34px;height:34px}
+#credentials .spot-earned-body{display:flex;flex:1;flex-direction:column;min-width:0}
+#credentials .spot-earned h3{min-height:81px;margin:0;font-size:21px;font-weight:700;line-height:1.28;letter-spacing:-.01em;text-transform:none}
+#credentials .spot-issuer{min-height:45px;margin:9px 0 0;font-size:15px;font-weight:600;line-height:1.5;text-transform:none}
+#credentials .spot-actions{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto;padding-top:22px}
+#credentials .nvidia-verify{display:contents!important}
+#credentials .spot-verify{flex:0 1 auto;padding:9px 13px;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;text-transform:none}
+#credentials .spot-earned-pill{flex:0 0 auto;margin-left:auto;padding:6px 12px;font-size:10.5px;font-weight:800;line-height:1.2;letter-spacing:.09em;white-space:nowrap;text-transform:uppercase}
+@media(max-width:1100px){#credentials .spot-earned-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#credentials .spot-earned-grid{grid-template-columns:minmax(0,1fr)}#credentials .spot-earned{padding:22px}#credentials .spot-badge{width:62px;height:62px;flex-basis:62px;margin-bottom:20px}#credentials .spot-earned h3{min-height:0;font-size:19.5px}#credentials .spot-issuer{min-height:0}}
+</style>
+<script>
+(function(){
+var titles=['Introduction to Cybersecurity','Networking Basics','Getting Started with Cisco Packet Tracer','NVIDIA AI for All'];
+var issuers=['Cisco Networking Academy','Cisco Networking Academy','Cisco Networking Academy','NVIDIA \u00b7 From Basics to GenAI Practice'];
+document.querySelectorAll('#credentials .spot-earned').forEach(function(card,i){
+var h=card.querySelector('h3');if(h&&titles[i])h.textContent=titles[i];
+var issuer=card.querySelector('.spot-issuer');if(issuer&&issuers[i])issuer.textContent=issuers[i];
+var verify=card.querySelector('.spot-verify');
+if(verify)verify.textContent=verify.href.indexOf('credly.com')>-1?'Verify on Credly':'Verify on LinkedIn';
+var pill=card.querySelector('.spot-earned-pill');if(pill)pill.textContent='\u2713 Earned';
+});
+})();
+</script>
