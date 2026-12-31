@@ -1707,7 +1707,7 @@
     letter-spacing:.18em;text-transform:uppercase;margin:34px 0 16px}
   .spot-label.earned-label{color:#2ee6a8}
   .spot-label.progress-label{color:#f5b301;margin-top:46px}
-  .spot-earned-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .spot-earned-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:stretch} @media(min-width:1181px){.spot-earned-grid .spot-earned{grid-template-columns:minmax(0,1fr);padding:30px 26px;row-gap:22px}.spot-earned-grid .spot-badge{grid-row:auto}.spot-earned-grid .spot-actions{grid-column:1}} @media(max-width:1180px){.spot-earned-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .spot-earned{position:relative;display:grid;grid-template-columns:118px minmax(0,1fr);
     column-gap:28px;align-items:center;padding:34px 34px 30px;border-radius:18px;
     background:radial-gradient(420px 220px at 8% 0%,rgba(34,211,238,.13),transparent 62%),
