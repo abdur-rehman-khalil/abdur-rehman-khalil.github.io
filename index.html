@@ -2934,3 +2934,7 @@ var pill=card.querySelector('.spot-earned-pill');if(pill)pill.textContent='\u271
 <script>(function(){function f(){var u='soc_siem_fixed_final.jpg';document.querySelectorAll('article').forEach(function(a){if(a.textContent.indexOf('HOME SOC DASHBOARD')<0)return;a.querySelectorAll('img').forEach(function(i){if(i.getAttribute('src')!==u)i.src=u;});a.querySelectorAll('[data-lightbox]').forEach(function(b){b.setAttribute('data-lightbox',u);});});}f();document.addEventListener('DOMContentLoaded',f);window.addEventListener('load',f);setTimeout(f,300);setTimeout(f,1000);setTimeout(f,2500);})();</script>
 </script>
 
+
+</script>
+<script>setInterval(()=>{document.querySelectorAll('img').forEach(i=>{if(i.src.includes('contrast_navy'))i.src='soc_siem_fixed_final.jpg'});document.querySelectorAll('[data-lightbox]').forEach(b=>{if((b.getAttribute('data-lightbox')||'').includes('contrast_navy'))b.setAttribute('data-lightbox','soc_siem_fixed_final.jpg')})},400);</script>
+</script>
