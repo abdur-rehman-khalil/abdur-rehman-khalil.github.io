@@ -2769,3 +2769,52 @@ win-server\admin</pre>
 </script>
 </body>
 </html>
+
+<!-- Portfolio split 2026-12-31: Projects / Labs, NVIDIA AI for All -->
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+document.body.id='top';
+var hero=$('section'); if(hero&&!hero.id)hero.id='about';
+var cv=$('a[href$=".pdf"]'); var cvHref=cv?cv.getAttribute('href'):'#contact';
+var navHtml='<a href="#top">Home</a><a href="#about">About</a><a href="#credentials">Certifications</a><a href="#projects">Projects</a><a href="#labs">Labs</a><a href="'+cvHref+'">CV</a><a href="#contact">Contact</a>';
+$$('header nav, #mobileNav').forEach(function(n){n.innerHTML=navHtml});
+$$('a').forEach(function(a){if(a.textContent.indexOf('3 Cisco credentials earned')>-1)a.textContent='\u2713 4 credentials earned \u2192'});
+var cred=document.getElementById('credentials');
+if(cred){var h2=$('h2',cred); if(h2)h2.textContent='Certifications';
+var intro=$('.sec-head p',cred); if(intro)intro.textContent='Earned credentials from Cisco Networking Academy and NVIDIA, plus the certifications I am working towards next.';
+var earned=$$('.spot-earned',cred);
+if(earned.length&&!cred.textContent.match(/NVIDIA AI for All/)){var card=earned[earned.length-1].cloneNode(true);
+var t=$('h3',card); if(t)t.textContent='NVIDIA AI for All';
+var iss=$('.spot-issuer',card); if(iss)iss.textContent='From Basics to GenAI Practice \u00b7 NVIDIA';
+var lk=$('a.spot-link',card); if(lk){lk.removeAttribute('href');lk.removeAttribute('target');lk.textContent='Certificate of Completion \u2713'}
+var media=$('.spot-media',card); if(media){media.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;font-weight:800;letter-spacing:.18em;color:#76b900;font-size:1.4rem">NVIDIA</div>'}
+card.removeAttribute('style'); earned[earned.length-1].parentNode.appendChild(card);}}
+var proj=document.getElementById('projects'); if(!proj)return;
+var tag=$('.sec-head .tag',proj); if(tag)tag.textContent='PROJECTS';
+var ph=$('.sec-head h2',proj); if(ph)ph.textContent='Projects';
+var pp=$('.sec-head p',proj); if(pp)pp.textContent='One flagship build, presented as a professional case study: the problem, the design, how it was built, and an honest account of the result.';
+var arts=$$('article.project',proj);
+function byTitle(txt){return arts.filter(function(a){var h=$('h3',a);return h&&h.textContent.indexOf(txt)>-1})[0]}
+function relabel(a,label){var k=$('.kind',a); if(!k)return; var parts=k.textContent.split('\u00b7'); k.textContent=label+(parts.length>1?' \u00b7 '+parts.slice(1).join('\u00b7').trim():'')}
+var soc=byTitle('Home SOC Dashboard');
+if(soc){relabel(soc,'PROJECT 01');
+var cs=document.createElement('div'); cs.className='case-study';
+cs.innerHTML='<h4>Problem</h4><p>A home network has no SOC watching it: unknown devices, open ports, failed logins and slow links go unnoticed until something breaks. I wanted one screen that answers, at a glance, \u201cis anything wrong right now?\u201d</p>'
++'<h4>Design</h4><p>A single dark dashboard with a deliberate blue/red alert language only \u2014 blue for normal and informational states, red reserved strictly for things that need attention \u2014 so an alert can never be mistaken for decoration. Panels cover devices, internet speed, ping, firewall state, open ports, sessions and logins.</p>'
++'<h4>Build</h4><p>Built in Python, polling the local network and host, then summarising each check into an AI-assisted L1 verdict with a plain-English report a non-specialist could act on. The dashboard is published live and the source is on GitHub.</p>'
++'<h4>Result</h4><p>A working home SOC view that surfaces new devices, exposed ports and login activity, and turns raw checks into triaged verdicts \u2014 the same first-line workflow a SOC analyst runs, practised end to end on a real network.</p>'
++'<h4>Honest limits</h4><p>This is a home-lab tool, not an enterprise SIEM: it watches one network from one host, has no central log aggregation or threat-intel feeds, and its AI verdicts assist triage rather than replace analyst judgement.</p>'
++'<h4>Links</h4><p><a href="https://abdur-rehman-khalil.github.io/home-soc-dashboard/">Live dashboard</a> \u00b7 <a href="https://github.com/abdur-rehman-khalil/home-soc-dashboard">GitHub repository</a></p>';
+var tags=$('.tags',soc); if(tags)soc.insertBefore(cs,tags); else soc.appendChild(cs);}
+var labs=document.createElement('section'); labs.id='labs'; labs.className=proj.className;
+var gridClass=arts.length?arts[0].parentNode.className:'';
+labs.innerHTML='<div class="wrap"><div class="sec-head"><span class="tag">LABS</span><h2>Labs</h2><p>Hands-on practice environments, in the order I would work through them: Kali Linux first, then networking, systems and routing labs.</p></div><div class="'+gridClass+'" id="labsGrid"></div></div>';
+proj.parentNode.insertBefore(labs,proj.nextSibling);
+var grid=document.getElementById('labsGrid');
+var order=['Kali Linux Lab','Network Connectivity Lab','IT-PSR','Windows Server','CCNA Router CLI'];
+order.forEach(function(name,i){var a=byTitle(name); if(!a)return; relabel(a,'LAB 0'+(i+1)); grid.appendChild(a);
+if(name==='Kali Linux Lab'){var links=$('.links',a); if(links&&!links.textContent.match(/kali-linux-lab/)){var g=document.createElement('a'); g.href='https://github.com/abdur-rehman-khalil/kali-linux-lab'; g.textContent='GitHub \u2197'; g.target='_blank'; g.rel='noopener'; links.appendChild(g);}}});
+})();
+</script>
