@@ -2996,3 +2996,76 @@ if(itpsr&&chips){var pingShot=itpsr.querySelector(".project-shot");if(pingShot){
 var intro=document.querySelector("#labs .sec-head p")||document.querySelector("#labs .section-head p");if(intro)intro.textContent="Three hands-on labs, in order: Kali Linux first, then Nmap network scanning, then Cisco Packet Tracer networking.";
 })();
 </script>
+
+<!-- Labs professional layout: three equal aligned cards -->
+<style>
+#labsGrid.lab-pro-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;align-items:stretch!important}
+#labsGrid .lab-pro-card{display:flex!important;flex-direction:column!important;height:100%!important;padding:0!important;overflow:hidden!important;border-radius:18px!important;background:linear-gradient(180deg,#0d2c4f,#081f3a)!important;border:1px solid rgba(56,189,248,.35)!important;box-shadow:0 18px 40px rgba(0,0,0,.28)!important;text-align:left!important}
+#labsGrid .lab-pro-shot{display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:#04101f;flex:none}
+#labsGrid .lab-pro-shot img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:top center!important;border-radius:0!important}
+#labsGrid .lab-pro-caption{display:flex;justify-content:space-between;gap:10px;padding:9px 22px;border-bottom:1px solid rgba(56,189,248,.18);font:500 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#9fc6de}
+#labsGrid .lab-pro-caption b{color:#38e1ff;font-weight:700}
+#labsGrid .lab-pro-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 22px 0}
+#labsGrid .lab-pro-thumb{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:10px;border:1px solid rgba(56,189,248,.28);background:#0a2748;text-decoration:none}
+#labsGrid .lab-pro-thumb img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:top center!important}
+#labsGrid .lab-pro-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px;text-align:center}
+#labsGrid .lab-pro-tile b{font:700 15px/1.25 "JetBrains Mono",monospace;color:#38e1ff}
+#labsGrid .lab-pro-tile span{font-size:11.5px;line-height:1.35;color:#b8d2e2}
+#labsGrid .lab-pro-body{display:flex;flex-direction:column;gap:14px;flex:1;padding:20px 22px 22px}
+#labsGrid .lab-pro-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 11.5px/1.4 "JetBrains Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:#38e1ff}
+#labsGrid .lab-pro-done{flex:none;padding:4px 9px;border-radius:999px;border:1px solid rgba(52,255,190,.45);color:#5ff2c0;font-size:10px;letter-spacing:.08em}
+#labsGrid .lab-pro-card h3{margin:0!important;font-size:22px!important;line-height:1.25!important;letter-spacing:-.01em!important;color:#eef8ff!important}
+#labsGrid .lab-pro-sub{margin:-7px 0 0;font-size:13.5px;line-height:1.5;min-height:40px;color:#8fd8f2;font-weight:600}
+#labsGrid .lab-pro-desc{margin:0;font-size:14.5px;line-height:1.68;min-height:170px;color:#c9dcea}
+#labsGrid .lab-pro-desc code{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#7ee7ff}
+#labsGrid .lab-pro-proves{padding:14px 15px;border-radius:12px;background:rgba(8,47,73,.55);border:1px solid rgba(56,189,248,.2);font-size:13.5px;line-height:1.6;min-height:108px;color:#c9dcea}
+#labsGrid .lab-pro-proves strong{color:#eef8ff}
+#labsGrid .lab-pro-chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;min-height:66px}
+#labsGrid .lab-pro-chip{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.35);background:rgba(14,116,144,.22);font-size:12px;font-weight:600;line-height:1.2;color:#bae6fd}
+#labsGrid .lab-pro-links{display:flex;gap:10px;margin-top:auto;padding-top:4px}
+#labsGrid .lab-pro-link{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:11px;font-size:13.5px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none!important}
+#labsGrid .lab-pro-link.primary{background:#0891b2;color:#fff!important;border:1px solid #22d3ee}
+#labsGrid .lab-pro-link.secondary{background:transparent;color:#7ee7ff!important;border:1px solid rgba(56,189,248,.55)}
+#labsGrid .lab-pro-link:hover{filter:brightness(1.15)}
+@media(max-width:1100px){#labsGrid.lab-pro-grid{grid-template-columns:minmax(0,1fr)!important}#labsGrid .lab-pro-card{width:100%;max-width:760px;margin:0 auto}#labsGrid .lab-pro-desc,#labsGrid .lab-pro-proves,#labsGrid .lab-pro-chips,#labsGrid .lab-pro-sub{min-height:0}}
+@media(max-width:560px){#labsGrid .lab-pro-body{padding:18px}#labsGrid .lab-pro-thumbs{padding:14px 18px 0}#labsGrid .lab-pro-caption{padding:9px 18px}#labsGrid .lab-pro-links{flex-direction:column}}
+</style>
+<script>
+(function(){
+var grid=document.getElementById("labsGrid");if(!grid)return;
+function find(t){var r=null;grid.querySelectorAll("article").forEach(function(a){var h=a.querySelector("h3");if(!r&&h&&h.textContent.indexOf(t)>-1)r=a;});return r;}
+var configs=[
+{key:"Kali Linux Home Lab",meta:"Lab 01 \u00b7 30 Dec 2026",title:"Kali Linux Home Lab",sub:"VirtualBox setup and Linux basics \u2014 the foundation of my home SOC lab",caption:"Kali terminal \u2014 final verification",desc:"Set up Kali Linux in VirtualBox (3072 MB RAM, 2 CPUs) as a safe home-lab foundation. Verified the user, working directory and network with <code>whoami</code>, <code>pwd</code> and <code>ip a</code>, practised core file commands, and confirmed internet connectivity with ping to 8.8.8.8 at <strong>0% packet loss</strong>.",proves:"<strong>What this proves:</strong> I can build a virtualised security lab from scratch, verify it methodically, and document every step with screenshots.",chips:["Kali Linux","VirtualBox","Linux CLI","Network checks"],href:"https://github.com/abdur-rehman-khalil/kali-linux-home-lab",label:"View on GitHub \u2197",tiles:[]},
+{key:"Nmap Home Lab",meta:"Lab 02 \u00b7 1 Jan 2027",title:"Nmap Home Lab",sub:"Network scanning and open ports \u2014 on my own systems only",caption:"Nmap scan \u2014 network and router",desc:"Scanned only my own home router and Kali VM with Nmap service-version detection and safe default scripts. The router showed <strong>53/tcp (DNS), 80/tcp (HTTP) and 443/tcp (HTTPS)</strong> open \u2014 the expected services for a home router, with no unexpected ports exposed.",proves:"<strong>What this proves:</strong> I can discover hosts and services, interpret open ports, and scan responsibly \u2014 authorised systems only, every time.",chips:["Nmap","Port scanning","Service versions","Authorised only"],href:"https://github.com/abdur-rehman-khalil/nmap-home-lab",label:"View on GitHub \u2197",tiles:[["53 \u00b7 80 \u00b7 443","DNS \u00b7 HTTP \u00b7 HTTPS open"],["Own systems only","Authorised scanning"]]},
+{key:"Cisco Packet Tracer Lab",meta:"Lab 03 \u00b7 Training lab",title:"Cisco Packet Tracer Lab",sub:"IT-PSR to IT-ISB two-network topology, troubleshooting and router CLI",caption:"Packet Tracer \u2014 IT-PSR / IT-ISB topology",desc:"Built a multi-device Packet Tracer topology across the IT-PSR and IT-ISB networks. The first ping failed, so I traced addressing and interface state until the fault was isolated. In the related CCNA practical on real Cisco hardware, I verified the link over a PuTTY console at <strong>0% packet loss</strong> with <code>show ip interface brief</code>, <code>show version</code> and global configuration mode.",proves:"<strong>What this proves:</strong> methodical triage \u2014 treat a failed test as data, isolate the fault, and prove connectivity before calling a lab complete.",chips:["Packet Tracer","Two-network topology","Router CLI","Ping verification"],href:"https://github.com/abdur-rehman-khalil",label:"GitHub profile \u2197",tiles:[["0% packet loss","IT-PSR to IT-ISB ping"]]}
+];
+var cards=configs.map(function(c){return find(c.key);});
+if(cards.indexOf(null)>-1)return;
+grid.querySelectorAll("article").forEach(function(a){if(cards.indexOf(a)===-1)a.remove();});
+grid.classList.add("lab-pro-grid");
+configs.forEach(function(c,i){
+var card=cards[i];
+var imgs=Array.prototype.slice.call(card.querySelectorAll("img")).map(function(img){return{src:img.getAttribute("src")||img.src,alt:img.alt||c.title+" screenshot"};});
+card.removeAttribute("style");card.className="project lab-pro-card";
+card.innerHTML="<a class=\"lab-pro-shot\" target=\"_blank\" rel=\"noopener\"><img></a>"
++"<div class=\"lab-pro-caption\"><span>"+c.caption+"</span><b>Full size \u2197</b></div>"
++"<div class=\"lab-pro-thumbs\"></div>"
++"<div class=\"lab-pro-body\">"
++"<div class=\"lab-pro-meta\"><span>"+c.meta+"</span><span class=\"lab-pro-done\">Completed</span></div>"
++"<h3>"+c.title+"</h3><p class=\"lab-pro-sub\">"+c.sub+"</p>"
++"<p class=\"lab-pro-desc\">"+c.desc+"</p>"
++"<div class=\"lab-pro-proves\">"+c.proves+"</div>"
++"<div class=\"lab-pro-chips\">"+c.chips.map(function(ch){return "<span class=\"lab-pro-chip\">"+ch+"</span>";}).join("")+"</div>"
++"<div class=\"lab-pro-links\"><a class=\"lab-pro-link primary\" target=\"_blank\" rel=\"noopener\" href=\""+c.href+"\">"+c.label+"</a><a class=\"lab-pro-link secondary\" target=\"_blank\" rel=\"noopener\">View screenshot</a></div>"
++"</div>";
+var main=imgs[0];
+var shot=card.querySelector(".lab-pro-shot");var shotImg=shot.querySelector("img");
+if(main){shot.href=main.src;shot.setAttribute("aria-label","View full-size screenshot: "+c.title);shotImg.src=main.src;shotImg.alt=main.alt;var sec=card.querySelector(".lab-pro-link.secondary");sec.href=main.src;}
+var thumbs=card.querySelector(".lab-pro-thumbs");var slots=0;
+imgs.slice(1,3).forEach(function(im){var a=document.createElement("a");a.className="lab-pro-thumb";a.href=im.src;a.target="_blank";a.rel="noopener";a.setAttribute("aria-label","View full-size screenshot: "+im.alt);var t=document.createElement("img");t.src=im.src;t.alt=im.alt;a.appendChild(t);thumbs.appendChild(a);slots++;});
+c.tiles.forEach(function(tile){if(slots>=2)return;var d=document.createElement("div");d.className="lab-pro-thumb lab-pro-tile";d.innerHTML="<b>"+tile[0]+"</b><span>"+tile[1]+"</span>";thumbs.appendChild(d);slots++;});
+grid.appendChild(card);
+});
+var intro=document.querySelector("#labs .sec-head p");if(intro)intro.textContent="Three hands-on labs, in order: Kali Linux first, then Nmap network scanning, then Cisco Packet Tracer networking. Each card links to GitHub and full-size screenshots.";
+})();
+</script>
