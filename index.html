@@ -2940,3 +2940,28 @@ var pill=card.querySelector('.spot-earned-pill');if(pill)pill.textContent='\u271
 </script>
 
 <script>(function(){if(document.getElementById('nmap-home-lab'))return;var grid=document.getElementById('labsGrid');if(!grid)return;var kali=null;grid.querySelectorAll('article').forEach(function(a){if(!kali&&a.textContent.indexOf('Kali Linux Home Lab')>-1)kali=a;});var card=document.createElement('article');card.id='nmap-home-lab';card.className='project-card featured';card.innerHTML='<div class="project-number">LAB \u00b7 1 JANUARY 2027 \u00b7 \u2713 COMPLETED LAB</div><div class="project-kicker">Kali Linux \u00b7 Nmap \u00b7 Own home router \u00b7 1 January 2027</div><h3>Nmap Home Lab \u2014 Network Scanning &amp; Open Ports</h3><p><strong>Goal / what I did:</strong> hands-on Nmap scanning in Kali Linux on only my own home router and my own Kali machine \u2014 version check (7.991), network verification (ip a, ip route, ping 0% packet loss), localhost scan, service-version (-sV), default-script (-sC), timing (-T4) and top-ports scans, host discovery (-sn), with the result saved to nmap_router.txt and filtered with grep.</p><ul class="project-points"><li><strong>Result:</strong> 53/tcp DNS, 80/tcp HTTP and 443/tcp HTTPS open \u2014 expected router services, nothing unexpected.</li><li><strong>What this proves for SOC work:</strong> asset visibility \u2014 knowing which ports and services are exposed is the first step; an unexpected open port is a finding to investigate.</li><li><strong>Safety:</strong> only scan systems you own or have written permission to test.</li></ul><div class="tags"><span>Nmap</span><span>Kali Linux</span><span>Port scanning</span><span>Asset visibility</span></div><figure style="margin:22px 0 0"><a href="02_network_and_router_scan.jpg" target="_blank" rel="noopener"><img src="02_network_and_router_scan.jpg" alt="Nmap network check and router scan in Kali Linux" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(103,232,249,.25)"></a><figcaption style="margin-top:10px;font-size:13px;opacity:.8">My own Nmap lab screenshot \u2014 network check and router scan. Tap to view full size.</figcaption></figure><div class="project-actions"><a class="button secondary" href="https://github.com/abdur-rehman-khalil/nmap-home-lab" target="_blank" rel="noopener">GitHub \u2197</a></div>';if(kali&&kali.nextSibling)grid.insertBefore(card,kali.nextSibling);else grid.appendChild(card);})();</script>
+
+<!-- Labs revision 2027-01-01: only Lab 01 Kali, Lab 02 Nmap, Lab 03 Cisco Packet Tracer (merged) -->
+<script>
+(function(){
+var grid=document.getElementById("labsGrid");if(!grid)return;
+function find(t){var r=null;grid.querySelectorAll("article").forEach(function(a){var h=a.querySelector("h3");if(!r&&h&&h.textContent.indexOf(t)>-1)r=a;});return r;}
+var kali=find("Kali Linux Home Lab");
+var nmap=document.getElementById("nmap-home-lab")||find("Nmap Home Lab");
+var pt=find("Network Connectivity in Cisco Packet Tracer");
+["IT-PSR to IT-ISB","Windows Server 2022","CCNA Router CLI"].forEach(function(t){var a=find(t);if(a)a.remove();});
+if(kali){var kk=kali.querySelector(".kind");if(kk)kk.textContent="LAB 01 \u00b7 HOME LAB";}
+if(nmap){var nk=nmap.querySelector(".kind");if(nk)nk.textContent="LAB 02 \u00b7 HOME LAB";var nh=nmap.querySelector("h3");if(nh)nh.textContent="Nmap Home Lab";}
+if(pt){
+var pk=pt.querySelector(".kind");if(pk)pk.textContent="LAB 03 \u00b7 CISCO PACKET TRACER";
+var ph=pt.querySelector("h3");if(ph)ph.textContent="Cisco Packet Tracer Lab";
+var ps=pt.querySelectorAll("p");
+if(ps[0])ps[0].textContent="Built and verified a Cisco Packet Tracer topology connecting the IT-PSR and IT-ISB networks through a router, configuring IP addressing and gateways on each side and confirming end-to-end connectivity with ping tests. The lab also covers the router CLI verification skills practised during CCNA training: checking device and interface status with show version, show ip interface brief and interface status commands, and entering global configuration mode via a PuTTY console session.";
+var proves=pt.querySelector(".proves");if(proves)proves.innerHTML="<strong>What this proves:</strong> I can build a two-network topology in Packet Tracer, configure addressing and gateways, verify connectivity, and use router CLI commands to check device and interface status.";
+var chips=pt.querySelector(".chips");if(chips)chips.innerHTML=["Cisco Packet Tracer","Two-network topology","IT-PSR to IT-ISB","IP addressing and gateways","Ping verification","Router CLI","show ip interface brief"].map(function(c){return '<span class="chip">'+c+"</span>";}).join("");
+var shot=pt.querySelector(".project-shot");if(shot){shot.setAttribute("aria-label","View screenshot: Cisco Packet Tracer lab, IT-PSR to IT-ISB topology");var img=shot.querySelector("img");if(img)img.alt="Cisco Packet Tracer topology connecting the IT-PSR and IT-ISB networks through a router";}
+}
+[kali,nmap,pt].forEach(function(a){if(a)grid.appendChild(a);});
+var intro=document.querySelector("#labs .section-head p");if(intro)intro.textContent="Three hands-on labs, in order: a Kali Linux home lab, an Nmap home lab, and a Cisco Packet Tracer networking lab.";
+})();
+</script>
