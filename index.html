@@ -3069,3 +3069,16 @@ grid.appendChild(card);
 var intro=document.querySelector("#labs .sec-head p");if(intro)intro.textContent="Three hands-on labs, in order: Kali Linux first, then Nmap network scanning, then Cisco Packet Tracer networking. Each card links to GitHub and full-size screenshots.";
 })();
 </script>
+
+<style>
+#labsGrid .lab-pro-caption{align-items:center;min-height:36px}
+#labsGrid .lab-pro-caption span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#labsGrid .lab-pro-caption b{flex:none}
+#labsGrid .lab-pro-chips{display:grid;grid-template-columns:1fr 1fr;min-height:0}
+#labsGrid .lab-pro-chip{justify-content:center;text-align:center;min-height:32px}
+#labsGrid .lab-pro-desc{min-height:152px}
+@media(max-width:1100px){#labsGrid .lab-pro-desc{min-height:0}}
+</style>
+<script>
+(function(){var cards=document.querySelectorAll("#labsGrid .lab-pro-card");cards.forEach(function(card){var h=card.querySelector("h3");if(h&&h.textContent.indexOf("Packet Tracer")>-1){var d=card.querySelector(".lab-pro-desc");if(d)d.innerHTML="Built a multi-device Packet Tracer topology across the IT-PSR and IT-ISB networks. The first ping failed, so I traced addressing and interface state until the fault was isolated. In the related CCNA practical on real Cisco hardware, I verified the link over a PuTTY console at <strong>0% packet loss</strong> with <code>show ip interface brief</code> and <code>show version</code>.";}});})();
+</script>
