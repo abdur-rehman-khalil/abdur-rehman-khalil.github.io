@@ -3125,3 +3125,40 @@ sec.innerHTML='';if(head)sec.appendChild(head);
 var wrap=document.createElement('div');wrap.innerHTML=h;sec.appendChild(wrap.firstChild);
 })();
 </script>
+
+<!-- Journey Option 4: editorial ledger rows (approved 2027-01-02) -->
+<style>
+#journey .jl-badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border:1px solid rgba(103,232,249,.55);border-radius:999px;background:rgba(8,47,73,.65);color:#a5f3fc;font-size:12px;font-weight:800;letter-spacing:.16em}
+#journey .jl{margin-top:28px;border:1px solid rgba(103,232,249,.28);border-radius:18px;overflow:hidden;background:rgba(2,12,24,.72)}
+#journey .jl-row{display:grid;grid-template-columns:104px minmax(240px,360px) 1fr;gap:26px;align-items:start;padding:26px 30px;border-top:1px solid rgba(103,232,249,.16)}
+#journey .jl-row:first-child{border-top:0}
+#journey .jl-row:nth-child(odd){background:rgba(14,52,88,.48)}
+#journey .jl-row:nth-child(even){background:rgba(3,20,38,.55)}
+#journey .jl-row:hover{background:rgba(17,74,117,.58)}
+#journey .jl-num{font-family:Sora,Inter,sans-serif;font-size:36px;line-height:1;font-weight:800;color:rgba(103,232,249,.9);letter-spacing:.02em}
+#journey .jl-date{display:block;color:#67e8f9;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+#journey .jl-title{margin:0;color:#fff;font-size:19px;line-height:1.35;font-weight:750}
+#journey .jl-desc{margin:2px 0 0;color:#b9cfdf;font-size:15px;line-height:1.7;max-width:68ch}
+#journey .jl-next .jl-num,#journey .jl-next .jl-date{color:#fbbf24}
+@media(max-width:900px){#journey .jl-row{grid-template-columns:72px 1fr;gap:8px 18px;padding:22px}#journey .jl-desc{grid-column:2}}
+@media(max-width:560px){#journey .jl-row{grid-template-columns:52px 1fr;padding:20px 16px;gap:6px 14px}#journey .jl-num{font-size:26px}#journey .jl-title{font-size:17px}#journey .jl-desc{font-size:14px}}
+</style>
+<script>
+(function(){
+var sec=document.getElementById("journey");if(!sec)return;
+var head=sec.querySelector(".sec-head");
+var rows=[
+["01","2019 – 2023","BBA (Hons), University of Peshawar","Business administration with an HR specialisation — the foundation for understanding people, process, and organisational risk."],
+["02","Sep 2023 – Dec 2026","Supervisor HR Operations, PTCL","Supervised HR operations at PTCL in Peshawar, handling records, people processes, and day-to-day operational coordination."],
+["03","2024 – 2026","MBA, Virtual University","Master of Business Administration with an HR specialisation, completed alongside full-time work."],
+["04","Dec 2026 – Present","Cybersecurity training, Nethome Institute","Current training at Nethome Institute, Peshawar — SOC fundamentals, networking, SIEM, and incident response."],
+["05","Next","First SOC Analyst role — Pakistan &amp; Gulf","Targeting a junior SOC Analyst role in Pakistan and the Gulf — ready to bring HR operations discipline to security monitoring, triage, and clear reporting."]
+];
+var h="<span id=\"experience\"></span><div class=\"jl\" role=\"list\" aria-label=\"Journey from 2019 to SOC\">";
+rows.forEach(function(r,i){h+="<article class=\"jl-row"+(i===4?" jl-next":"")+"\" role=\"listitem\"><div class=\"jl-num\" aria-hidden=\"true\">"+r[0]+"</div><div><span class=\"jl-date\">"+r[1]+"</span><h3 class=\"jl-title\">"+r[2]+"</h3></div><p class=\"jl-desc\">"+r[3]+"</p></article>";});
+h+="</div>";
+sec.innerHTML="";if(head){sec.appendChild(head);var b=document.createElement("span");b.className="jl-badge";b.textContent="2019 \u2192 SOC";head.appendChild(b);}
+var wrap=document.createElement("div");wrap.innerHTML=h;
+while(wrap.firstChild)sec.appendChild(wrap.firstChild);
+})();
+</script>
