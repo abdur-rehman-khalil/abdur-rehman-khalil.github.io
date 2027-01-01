@@ -2965,3 +2965,34 @@ var shot=pt.querySelector(".project-shot");if(shot){shot.setAttribute("aria-labe
 var intro=document.querySelector("#labs .section-head p");if(intro)intro.textContent="Three hands-on labs, in order: a Kali Linux home lab, an Nmap home lab, and a Cisco Packet Tracer networking lab.";
 })();
 </script>
+
+<!-- Labs correction: exact titles, merged Packet Tracer entry -->
+<script>
+(function(){
+var grid=document.getElementById("labsGrid");if(!grid)return;
+function find(t){var r=null;grid.querySelectorAll("article").forEach(function(a){var h=a.querySelector("h3");if(!r&&h&&h.textContent.indexOf(t)>-1)r=a;});return r;}
+function setKind(a,t){if(!a)return;var k=a.querySelector(".kind");if(k)k.textContent=t;}
+function setTitle(a,t){if(!a)return;var h=a.querySelector("h3");if(h)h.textContent=t;}
+var kali=find("Kali Linux Home Lab");
+var nmap=document.getElementById("nmap-home-lab")||find("Nmap Home Lab");
+var pt=find("Network Connectivity");
+var itpsr=find("IT-PSR");
+setKind(kali,"LAB 01 \u00b7 KALI LINUX HOME LAB \u00b7 30 DECEMBER 2026");
+setTitle(kali,"Kali Linux Home Lab \u2014 VirtualBox Setup & Linux Basics");
+setKind(nmap,"LAB 02 \u00b7 NMAP HOME LAB \u00b7 1 JANUARY 2027");
+setTitle(nmap,"Nmap Home Lab \u2014 Network Scanning & Open Ports");
+if(pt){
+setKind(pt,"LAB 03 \u00b7 CISCO PACKET TRACER \u00b7 TRAINING LAB");
+setTitle(pt,"Cisco Packet Tracer Lab");
+var ps=pt.querySelectorAll("p");
+if(ps[0])ps[0].innerHTML="<strong>Goal:</strong> build a multi-device topology in Cisco Packet Tracer across the IT-PSR and IT-ISB networks and prove end-to-end connectivity with ICMP. <strong>What happened:</strong> the first ping failed, so I traced addressing and interface state step by step until the cause was isolated. In the related CCNA practical at Nethome Solutions, I connected the Peshawar (IT-PSR) and Islamabad (IT-ISB) networks and verified the result on real Cisco hardware over a PuTTY console session, with ping at <strong>0% packet loss</strong>, checked with <code>show ip interface brief</code>. Router CLI practice included checking the device and IOS version with <code>show version</code>, reviewing interface status, and entering global configuration mode.";
+var proves=pt.querySelector(".proves");if(proves)proves.innerHTML="<strong>What this proves for SOC work:</strong> methodical triage and verification discipline \u2014 treat a failed test as data, isolate the fault, confirm interface state from the console, and prove connectivity before calling a lab complete.";
+var chips=pt.querySelector(".chips");if(chips)chips.innerHTML=["Cisco Packet Tracer","IT-PSR to IT-ISB","ICMP / ping","IP addressing","Troubleshooting","Router CLI","show ip interface brief","PuTTY console","0% loss"].map(function(c){return '<span class="chip">'+c+"</span>";}).join("");
+var shot=pt.querySelector(".project-shot");if(shot){shot.setAttribute("aria-label","View screenshot: Cisco Packet Tracer topology across IT-PSR and IT-ISB networks");}
+if(itpsr&&chips){var pingShot=itpsr.querySelector(".project-shot");if(pingShot){pingShot.setAttribute("aria-label","View screenshot: IT-PSR to IT-ISB ping at 0 percent packet loss");pingShot.style.marginTop="16px";chips.parentNode.appendChild(pingShot);}}
+}
+[itpsr,find("Windows Server 2022"),find("CCNA Router CLI")].forEach(function(a){if(a)a.remove();});
+[kali,nmap,pt].forEach(function(a){if(a)grid.appendChild(a);});
+var intro=document.querySelector("#labs .sec-head p")||document.querySelector("#labs .section-head p");if(intro)intro.textContent="Three hands-on labs, in order: Kali Linux first, then Nmap network scanning, then Cisco Packet Tracer networking.";
+})();
+</script>
