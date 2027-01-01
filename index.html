@@ -3164,3 +3164,43 @@ while(wrap.firstChild)sec.appendChild(wrap.firstChild);
 </script>
 
 <script>(function(){var r=document.querySelectorAll("#journey .jl-row")[2];if(!r)return;r.querySelector(".jl-title").textContent="MBA — HR Specialisation, University of Peshawar";r.querySelector(".jl-desc").textContent="Master of Business Administration in Human Resources (HR Specialisation), University of Peshawar — completed alongside full-time work.";})();</script>
+<!-- Journey Option 4 correction: match approved journey2_option4.jpg (2027-01-02) -->
+<style>
+#journey .j4{position:relative;padding-top:34px}
+#journey .j4:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#22d3ee,rgba(34,211,238,.15))}
+#journey .j4:after{content:"";position:absolute;top:14px;right:0;width:190px;height:92px;background-image:radial-gradient(rgba(45,212,191,.45) 1.6px,transparent 1.7px);background-size:18px 18px;opacity:.55;pointer-events:none}
+#journey .j4-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
+#journey .j4-eyebrow{color:#22d3ee;font-size:13px;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
+#journey .j4-head h2{margin:14px 0 0;color:#fff;font-family:Sora,Inter,sans-serif;font-size:clamp(34px,3.4vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.01em}
+#journey .j4-range{color:#2dd4bf;font-size:21px;font-weight:800;white-space:nowrap;padding-top:34px}
+#journey .j4-rows{display:grid;gap:18px;margin-top:42px}
+#journey .j4-row{display:grid;grid-template-columns:118px minmax(280px,.92fr) 1.08fr;gap:38px;align-items:center;padding:36px 42px;border-radius:14px}
+#journey .j4-row:nth-child(odd){background:#102845}
+#journey .j4-row:nth-child(even){background:transparent}
+#journey .j4-row.j4-next{background:#0b3d42}
+#journey .j4-num{align-self:stretch;display:flex;align-items:center;color:#22d3ee;font-family:Sora,Inter,sans-serif;font-size:58px;line-height:1;font-weight:800;border-right:1px solid rgba(103,232,249,.28)}
+#journey .j4-next .j4-num{color:#2dd4bf;border-right-color:rgba(45,212,191,.35)}
+#journey .j4-date{display:block;color:#22d3ee;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+#journey .j4-next .j4-date{color:#2dd4bf}
+#journey .j4-title{margin:9px 0 7px;color:#fff;font-family:Sora,Inter,sans-serif;font-size:30px;line-height:1.22;font-weight:800}
+#journey .j4-sub{margin:0;color:#93a9c4;font-size:17px;line-height:1.45;font-weight:700}
+#journey .j4-desc{margin:0;color:#c9d5e3;font-size:18px;line-height:1.65}
+@media(max-width:900px){#journey .j4-row{grid-template-columns:84px 1fr;gap:14px 26px;padding:30px}#journey .j4-desc{grid-column:2}#journey .j4-num{font-size:44px;grid-row:span 2}#journey .j4-title{font-size:26px}}
+@media(max-width:560px){#journey .j4-head{flex-direction:column;gap:8px}#journey .j4-range{padding-top:0}#journey .j4-row{grid-template-columns:58px 1fr;padding:24px 20px;gap:10px 18px}#journey .j4-num{font-size:34px}#journey .j4-title{font-size:22px}#journey .j4-desc{font-size:16px}}
+</style>
+<script>
+(function(){
+var sec=document.getElementById("journey");if(!sec)return;
+var rows=[
+["01","2019 \u2013 2023","BBA (Hons)","HR Specialisation \u00b7 University of Peshawar","Business administration foundation \u2014 how organisations, people and processes actually work."],
+["02","Sep 2023 \u2013 Dec 2026","Supervisor, HR Operations","PTCL \u00b7 Peshawar","Over three years running HR operations: process discipline, documentation, coordination and accountability at scale."],
+["03","2024 \u2013 2026","MBA \u2014 HR Specialisation","University of Peshawar","Master of Business Administration in Human Resources completed alongside professional work \u2014 management and operations depth."],
+["04","Dec 2026 \u2013 Present","Current Training","Nethome Solutions","CCNA with Sir Zahid Khan, SOC Analyst training with Sir Amir Shahzad, CEH theory through Cisco with practical practice."],
+["05","Next","First SOC Analyst Role","Pakistan &amp; Gulf","Targeting a junior SOC Analyst position \u2014 ideally in the Gulf \u2014 where networking foundations, lab discipline and operations experience combine."]
+];
+var h='<span id="experience"></span><div class="j4"><div class="j4-head"><div><span class="j4-eyebrow">The Journey</span><h2>From HR Operations to the SOC</h2></div><span class="j4-range">2019 \u2192 SOC</span></div><div class="j4-rows" role="list" aria-label="Journey from 2019 to SOC">';
+rows.forEach(function(r,i){h+='<article class="j4-row'+(i===4?' j4-next':'')+'" role="listitem"><div class="j4-num" aria-hidden="true">'+r[0]+'</div><div><span class="j4-date">'+r[1]+'</span><h3 class="j4-title">'+r[2]+'</h3><p class="j4-sub">'+r[3]+'</p></div><p class="j4-desc">'+r[4]+'</p></article>';});
+h+='</div></div>';
+sec.innerHTML=h;
+})();
+</script>
