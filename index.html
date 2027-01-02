@@ -3169,3 +3169,17 @@ a.innerHTML=
 grid.appendChild(a);
 })();
 </script>
+
+<style>@media(min-width:1101px){#labsGrid.lab-pro-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}</style>
+<script>
+(function(){
+var intro=document.querySelector('#labs .sec-head p');
+if(intro)intro.textContent='Four hands-on labs completed on my own systems and home network. Each one is documented with screenshots, what I did, and what it proves.';
+var cards=document.querySelectorAll('#labsGrid .lab-pro-card');var c=cards[cards.length-1];if(!c)return;
+c.querySelectorAll('.lab-pro-thumbs a').forEach(function(a){a.classList.add('lab-pro-thumb')});
+c.querySelectorAll('.lab-pro-chips span').forEach(function(s){s.classList.add('lab-pro-chip')});
+var cap=c.querySelector('.lab-pro-caption');if(cap&&!cap.querySelector('b')){var b=document.createElement('b');b.textContent='Full size \u2197';cap.appendChild(b)}
+var meta=c.querySelector('.lab-pro-meta');if(meta&&!meta.querySelector('.lab-pro-done')){var d=document.createElement('span');d.className='lab-pro-done';d.textContent='Completed';meta.appendChild(d)}
+var first=c.querySelector('.lab-pro-links .lab-pro-link');if(first)first.classList.add('primary');
+})();
+</script>
