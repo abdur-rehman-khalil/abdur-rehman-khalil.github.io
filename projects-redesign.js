@@ -77,7 +77,7 @@ function openLight(src,alt,cap){if(!src)return;limg.src=src;limg.alt=alt||'';lca
 function closeLight(){light.classList.remove('open');limg.removeAttribute('src');if(!document.querySelector('.pf-modal.open'))document.body.style.overflow='';}
 light.addEventListener('click',closeLight);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(light.classList.contains('open'))closeLight();else closeModal();}});
-function cleanLabels(root){(root||document).querySelectorAll('b,span,small,h3,h4,p').forEach(function(el){var t=(el.textContent||'').trim();if(/^\+?\s*zoom$/i.test(t)||/^full size\s*\u2197?$/i.test(t)){el.remove();}else if(/screenshots\s*[\u2014-]\s*click for full size/i.test(t)&&el.children.length===0){el.textContent='Screenshots';}});}
+function cleanLabels(root){(root||document).querySelectorAll('b,span,small,h3,h4,p').forEach(function(el){var t=(el.textContent||'').trim();if(/^\+?\s*zoom$/i.test(t)||/^full size\s*\u2197?$/i.test(t)){el.remove();}else if(/screenshots\s*[\u2014-]\s*click for full size/i.test(t)&&el.children.length===0){el.textContent='Screenshots';}else if(/Full-size screenshots open in a new tab/.test(t)){el.textContent='Screenshots from my own lab environment.';}});}
 document.addEventListener('click',function(e){
  var img=e.target.closest?e.target.closest('img'):null;if(!img)return;
  var inPf=img.closest('.pf,.pf-modal');
@@ -100,7 +100,7 @@ function init(){
  +'<figure class="pf-frame"><div class="pf-bar"><span class="pf-dot" style="background:#f87171"></span><span class="pf-dot" style="background:#fbbf24"></span><span class="pf-dot" style="background:#34d399"></span><span class="pf-url">abdur-rehman-khalil.github.io/home-soc-dashboard</span></div>'
  +'<img src="01_home_soc_dashboard_overview.jpg" alt="Home SOC Dashboard overview \u2014 live monitoring view"></figure>'
  +'<button class="pf-open" type="button">Open Project <span aria-hidden="true">\u2192</span></button></article>';
- if(host){host.replaceWith(wrap);}else{sec.appendChild(wrap);}Array.prototype.forEach.call(sec.querySelectorAll('h2'),function(h){if(/Live Case Study/.test(h.textContent||'')){h.style.display='none';if(h.previousElementSibling)h.previousElementSibling.style.display='none';if(h.nextElementSibling)h.nextElementSibling.style.display='none';}});
+ if(host){host.replaceWith(wrap);}else{sec.appendChild(wrap);}Array.prototype.forEach.call(sec.querySelectorAll('h2'),function(h){if(/Live Case Study/.test(h.textContent||'')){h.style.display='none';if(h.previousElementSibling)h.previousElementSibling.style.display='none';if(h.nextElementSibling)h.nextElementSibling.style.display='none';}if((h.textContent||'').trim()==='Projects'&&h.nextElementSibling)h.nextElementSibling.style.display='none';});
  var modal=document.createElement('div');modal.className='pf-modal';modal.id='pfModal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Home SOC Dashboard and SOC Simulator project details');
  modal.innerHTML='<div class="pf-dialog"><button class="pf-close" type="button" aria-label="Close project">\u00d7</button>'
  +'<div class="pf-eyebrow"><span>Featured Project</span><span class="pf-live"><i></i>Live</span></div>'
