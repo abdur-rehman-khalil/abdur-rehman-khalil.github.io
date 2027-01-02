@@ -3198,11 +3198,11 @@ if(cred.textContent.indexOf('Fortinet Cybersecurity and Cloud Fundamentals')>-1)
 var earned=cred.querySelectorAll('.spot-earned');if(!earned.length)return;
 var grid=earned[0].parentNode;grid.classList.add('fortinet-earned-grid');
 var card=earned[0].cloneNode(true);card.removeAttribute('style');
-var media=card.querySelector('.spot-media');
-if(media){media.innerHTML='<img src="image-7e727793.png" alt="Fortinet Cybersecurity and Cloud Fundamentals 1.0 NSE1 badge" style="width:96px;height:96px;object-fit:contain;display:block;border-radius:18px;background:#fff;padding:6px;box-sizing:border-box"><span class="spot-badge">\u2713 EARNED</span>';}
+var media=card.querySelector('.spot-badge');if(media){media.style.background='#fff';media.style.overflow='hidden';}
+if(media){media.innerHTML='<img src="image-7e727793.png" alt="Fortinet Cybersecurity and Cloud Fundamentals 1.0 NSE1 badge" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:50%;background:#fff;padding:4px;box-sizing:border-box">';}
 var h=card.querySelector('h3');if(h)h.textContent='Fortinet Cybersecurity and Cloud Fundamentals 1.0';
 var iss=card.querySelector('.spot-issuer');if(iss)iss.textContent='Fortinet \u00b7 NSE1';
-var badge=card.querySelector('.spot-badge');if(badge)badge.textContent='\u2713 EARNED';
+var pill=card.querySelector('.spot-earned-pill');if(pill)pill.textContent='\u2713 EARNED';
 var lk=card.querySelector('a.spot-link')||card.querySelector('a');
 if(lk){lk.href='1093525037AR.pdf';lk.target='_blank';lk.rel='noopener';lk.textContent='View Certificate';lk.setAttribute('aria-label','View the Fortinet Cybersecurity and Cloud Fundamentals 1.0 NSE1 certificate PDF');}
 grid.insertBefore(card,grid.firstChild);
