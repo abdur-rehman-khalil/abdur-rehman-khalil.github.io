@@ -64,7 +64,7 @@ var css=`
 .pf-light img{max-width:97vw;max-height:90vh;width:auto;height:auto;object-fit:contain;border:1px solid rgba(103,232,249,.45);border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.8);background:#010711}
 .pf-light figcaption{color:#c9dcee;font-size:14px;text-align:center;max-width:900px;line-height:1.5}
 .pf-light-x{position:fixed;top:18px;right:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(103,232,249,.6);background:rgba(8,47,73,.9);color:#fff;font-size:24px;cursor:pointer;z-index:2}
-.lab-shot img,.lab-pro-shot img,.lab-pro-thumbs img,.lab-row-media img{cursor:zoom-in}
+.lab-shot img,.lab-pro-shot img,.lab-pro-thumbs img,.lab-row-media img{cursor:zoom-in} .pf-frame img{filter:brightness(1.15) saturate(1.06);transition:filter .25s ease} .pf-card:hover .pf-frame img,.pf-frame img:hover{filter:brightness(1.3) saturate(1.1)} #labsGrid .lab-row-media img{filter:brightness(1.18) saturate(1.06);transition:filter .25s ease} #labsGrid .lab-row:hover .lab-row-media img{filter:brightness(1.32) saturate(1.1)} .pf-light{padding:20px 20px 30px} .pf-light img{max-height:calc(100dvh - 135px);flex:0 1 auto;min-height:0} .pf-light figcaption{flex:none;padding-bottom:4px} body:has(.pf-light.open) .chat-launch,body:has(.pf-light.open) .chat-panel,body:has(.pf-modal.open) .chat-launch,body:has(.lab-modal.open) .chat-launch{visibility:hidden!important;pointer-events:none!important} .pf-dialog h3{line-height:1.2;padding-top:5px;overflow:visible} .lab-shot figcaption,.pf-shot figcaption{cursor:zoom-in}
 @media(max-width:860px){.pf-grid3,.pf-feats{grid-template-columns:1fr}.pf-grid2,.pf-shots{grid-template-columns:1fr}.pf-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-stat{border-bottom:1px solid rgba(103,232,249,.2)}.pf-arch{grid-template-columns:1fr}.pf-arrow{transform:rotate(90deg);text-align:center}}
 `;
 var st=document.createElement('style');st.id='pf-final-css';st.textContent=css;document.head.appendChild(st);
@@ -79,7 +79,7 @@ light.addEventListener('click',closeLight);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(light.classList.contains('open'))closeLight();else closeModal();}});
 function cleanLabels(root){(root||document).querySelectorAll('b,span,small,h3,h4,p').forEach(function(el){var t=(el.textContent||'').trim();if(/^\+?\s*zoom$/i.test(t)||/^full size\s*\u2197?$/i.test(t)){el.remove();}else if(/screenshots\s*[\u2014-]\s*click for full size/i.test(t)&&el.children.length===0){el.textContent='Screenshots';}else if(/Full-size screenshots open in a new tab/.test(t)){el.textContent='Screenshots from my own lab environment.';}});}
 document.addEventListener('click',function(e){
- var img=e.target.closest?e.target.closest('img'):null;if(!img)return;
+ var img=e.target.closest?e.target.closest('img'):null;if(!img&&e.target.closest){var holder=e.target.closest('.lab-shot,.pf-shot,.lab-pro-shot,.lab-pro-thumbs a');if(holder)img=holder.querySelector('img');}if(!img)return;
  var inPf=img.closest('.pf,.pf-modal');
  var labA=img.closest('.lab-shot a,.lab-pro-shot,.lab-pro-thumbs a,#labsGrid a[href$=".jpg"],#labsGrid a[href$=".png"],#labsGrid a[href$=".jpeg"]');
  var labImg=img.closest('.lab-row-media,.lab-shot,.lab-pro-shot,.lab-pro-thumbs');
