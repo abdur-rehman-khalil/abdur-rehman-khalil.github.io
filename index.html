@@ -3138,3 +3138,34 @@ h+='</div></div>';
 sec.innerHTML=h;
 })();
 </script>
+
+<!-- Lab 04 Wireshark Home Lab (2027-01-02) -->
+<style>@media(min-width:1001px){#labsGrid{grid-template-columns:repeat(2,1fr)}}</style>
+<script>
+(function(){
+var grid=document.getElementById('labsGrid');if(!grid)return;
+var intro=document.querySelector('#labs .lab-pro-intro');
+if(intro)intro.textContent='Four hands-on labs completed on my own systems and home network. Each one is documented with screenshots, what I did, and what it proves.';
+var a=document.createElement('article');a.className='lab-pro-card';
+a.innerHTML=
+'<a class="lab-pro-shot" href="02_icmp.jpg" target="_blank" rel="noopener" aria-label="Open full screenshot: Wireshark ICMP ping capture"><img src="02_icmp.jpg" alt="Wireshark ICMP ping capture in Kali Linux" loading="lazy"></a>'+
+'<p class="lab-pro-caption">ICMP ping traffic captured in Wireshark on my own home network.</p>'+
+'<div class="lab-pro-thumbs">'+
+'<a href="01_version.jpg" target="_blank" rel="noopener"><img src="01_version.jpg" alt="Wireshark version in Kali Linux" loading="lazy"></a>'+
+'<a href="03_dns.jpg" target="_blank" rel="noopener"><img src="03_dns.jpg" alt="Wireshark DNS lookup capture" loading="lazy"></a>'+
+'<a href="04_http.jpg" target="_blank" rel="noopener"><img src="04_http.jpg" alt="Wireshark HTTP traffic capture" loading="lazy"></a>'+
+'<a href="05_tls.jpg" target="_blank" rel="noopener"><img src="05_tls.jpg" alt="Wireshark HTTPS TLS traffic capture" loading="lazy"></a>'+
+'<a href="06_tcp_syn.jpg" target="_blank" rel="noopener"><img src="06_tcp_syn.jpg" alt="Wireshark TCP SYN capture" loading="lazy"></a>'+
+'</div>'+
+'<div class="lab-pro-body">'+
+'<p class="lab-pro-meta">Lab 04 \u00b7 2 Jan 2027 \u00b7 Wireshark \u00b7 Kali Linux</p>'+
+'<h3>Wireshark Home Lab</h3>'+
+'<p class="lab-pro-sub">Seeing network traffic packet by packet</p>'+
+'<p class="lab-pro-desc">I completed a hands-on Wireshark lab in Kali Linux on my own home network. I practised ICMP ping, DNS lookup, HTTP vs HTTPS/TLS, and TCP SYN/SYN-ACK using display filters, then saved the capture as evidence. HTTP traffic is readable, while HTTPS/TLS stays encrypted.</p>'+
+'<div class="lab-pro-proves"><strong>What this proves</strong><span>Packet capture and display-filter basics, and recognising normal traffic \u2014 the first step to spotting suspicious traffic in SOC work.</span></div>'+
+'<div class="lab-pro-chips"><span>Wireshark</span><span>Kali Linux</span><span>ICMP</span><span>DNS</span><span>HTTP vs HTTPS/TLS</span><span>TCP SYN</span></div>'+
+'<div class="lab-pro-links"><a class="lab-pro-link" href="https://github.com/abdur-rehman-khalil/wireshark-home-lab" target="_blank" rel="noopener">View on GitHub \u2197</a><a class="lab-pro-link secondary" href="06_tcp_syn.jpg" target="_blank" rel="noopener">Open screenshot \u2197</a></div>'+
+'</div>';
+grid.appendChild(a);
+})();
+</script>
