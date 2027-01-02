@@ -7,7 +7,7 @@ if(!sec||sec.dataset.prjDone)return;
 sec.dataset.prjDone='1';
 var live='https://abdur-rehman-khalil.github.io/home-soc-dashboard/';
 var gh='https://github.com/abdur-rehman-khalil/home-soc-dashboard';
-var css='
+var css=`
 #projects .prj,#projects .prj *,.prj-modal,.prj-modal *{box-sizing:border-box}
 #projects .prj-head{max-width:900px;margin-bottom:28px}
 #projects .prj-tag{letter-spacing:.28em;font-size:12px;font-weight:900;color:#22d3ee;text-transform:uppercase}
@@ -79,7 +79,7 @@ var css='
 .prj-dialog .prj-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 @media(max-width:1020px){#projects .prj-top{grid-template-columns:1fr}#projects .prj-feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prj-shots,.prj-grid3{grid-template-columns:1fr}.prj-mstats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){#projects .prj-stats{grid-template-columns:1fr 1fr}#projects .prj-stat{border-bottom:1px solid rgba(103,232,249,.2)}#projects .prj-feat-grid,.prj-grid2{grid-template-columns:1fr}#projects .prj-btn,.prj-modal .prj-btn{flex:1 1 100%}.prj-arch{grid-template-columns:1fr}.prj-arrow{transform:rotate(90deg);text-align:center}.prj-mstats{grid-template-columns:1fr 1fr}.prj-modal{padding:10px}.prj-dialog{border-radius:19px}}
-';
+`;
 var st=document.createElement('style');st.id='projects-redesign-style';st.textContent=css;document.head.appendChild(st);
 sec.innerHTML=
 '<div class="prj"><div class="prj-head"><div class="prj-tag">Featured Project</div><h2>Live Case Study</h2><p>One flagship build, presented honestly as a professional case study: what it monitors, how the training simulator works, where the evidence is — and where its limits are.</p></div>'+
