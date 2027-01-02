@@ -3246,3 +3246,11 @@ panel.innerHTML='<div class="training5-head"><p class="training5-kicker">Current
 +'</div>';
 })();
 </script>
+
+<!-- Remove TARGET ROLES box from hero; keep Training panel in place (2027-01-02) -->
+<style>
+.target-roles{display:none!important}
+@media(min-width:1101px){.hero-copy .hero-cta{margin-top:auto!important}.hero-copy .hero-proof.training5{margin-top:30px!important}}
+@media(max-width:1100px){.hero-copy .hero-cta{margin-top:28px!important}.hero-copy .hero-proof.training5{margin-top:26px!important}}
+</style>
+<script>(function(){var t=document.querySelector('.target-roles');if(t)t.remove();})();</script>
