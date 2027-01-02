@@ -50,7 +50,7 @@ var css=`
 .pf-feat{padding:18px;border-radius:15px;background:rgba(8,32,54,.75);border:1px solid rgba(103,232,249,.24)}
 .pf-feat b{display:block;color:#fff;font-size:14.5px;margin-bottom:7px;line-height:1.4}
 .pf-feat span{color:#a9c2d8;font-size:13px;line-height:1.58}
-.pf-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pf-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pf-shot{margin:0;background:#010711;border:1px solid rgba(103,232,249,.32);border-radius:16px;overflow:hidden}
 .pf-shot img{display:block;width:100%;height:auto;cursor:zoom-in}
 .pf-shot figcaption{padding:12px 16px;color:#c9dcee;font-size:13.5px;line-height:1.5;border-top:1px solid rgba(103,232,249,.18)}
@@ -128,7 +128,7 @@ function init(){
  +'<h4 class="pf-sec">Screenshots</h4><div class="pf-shots">'
  +'<figure class="pf-shot"><img src="01_home_soc_dashboard_overview.jpg" alt="Home SOC Dashboard overview" loading="lazy"><figcaption>Dashboard overview \u2014 live monitoring at a glance.</figcaption></figure>'
  +'<figure class="pf-shot"><img src="02_soc_operations_simulator.jpg" alt="SOC operations simulator" loading="lazy"><figcaption>SOC operations simulator \u2014 triage practice scenarios.</figcaption></figure>'
- +'<figure class="pf-shot"><img src="02_network_and_router_scan.jpg" alt="Network and router scan" loading="lazy"><figcaption>Network &amp; router scan \u2014 devices on my home network.</figcaption></figure>'
+ 
  +'<figure class="pf-shot"><img src="03_siem_explorer_workflow.jpg" alt="SIEM explorer workflow" loading="lazy"><figcaption>SIEM explorer \u2014 searching and filtering events.</figcaption></figure></div>'
  +'<h4 class="pf-sec">Results</h4><div class="pf-grid2">'
  +'<section class="pf-panel"><h4>What works</h4><ul><li>Live dashboard published and reachable, with the simulator alongside it.</li><li>Real Windows events collected, normalised and shown with 24h history.</li><li>Alerts mapped to MITRE ATT&amp;CK and presented for triage.</li><li>Zero external dependencies \u2014 plain Python, HTML, CSS and JavaScript.</li></ul></section>'
