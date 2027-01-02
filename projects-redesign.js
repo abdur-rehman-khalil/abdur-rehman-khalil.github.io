@@ -4,7 +4,7 @@
 if(window.__pfFinal)return;window.__pfFinal=1;
 var LIVE='https://abdur-rehman-khalil.github.io/home-soc-dashboard/';
 var GH='https://github.com/abdur-rehman-khalil/home-soc-dashboard';
-var css='
+var css=`
 .pf,.pf *,.pf-modal,.pf-modal *,.pf-light,.pf-light *{box-sizing:border-box}
 .pf{max-width:980px;margin:0 auto;text-align:center}
 .pf-card{background:linear-gradient(160deg,#081d33,#04101f 60%,#062033);border:1px solid rgba(103,232,249,.45);border-radius:28px;padding:clamp(28px,4vw,48px) clamp(20px,4vw,52px) clamp(30px,4vw,46px);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,238,.08),0 18px 44px rgba(8,145,178,.22);transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
@@ -66,7 +66,7 @@ var css='
 .pf-light-x{position:fixed;top:18px;right:20px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(103,232,249,.6);background:rgba(8,47,73,.9);color:#fff;font-size:24px;cursor:pointer;z-index:2}
 .lab-shot img,.lab-pro-shot img,.lab-pro-thumbs img,.lab-row-media img{cursor:zoom-in}
 @media(max-width:860px){.pf-grid3,.pf-feats{grid-template-columns:1fr}.pf-grid2,.pf-shots{grid-template-columns:1fr}.pf-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-stat{border-bottom:1px solid rgba(103,232,249,.2)}.pf-arch{grid-template-columns:1fr}.pf-arrow{transform:rotate(90deg);text-align:center}}
-';
+`;
 var st=document.createElement('style');st.id='pf-final-css';st.textContent=css;document.head.appendChild(st);
 /* Lightbox shared by Project + Labs */
 var light=document.createElement('figure');light.className='pf-light';light.setAttribute('role','dialog');light.setAttribute('aria-label','Full-size picture');
