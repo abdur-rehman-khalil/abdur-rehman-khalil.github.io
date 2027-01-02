@@ -3209,3 +3209,40 @@ grid.insertBefore(card,grid.firstChild);
 document.querySelectorAll('a').forEach(function(a){if(a.textContent.indexOf('4 credentials')>-1)a.textContent=a.textContent.replace('4 credentials','5 credentials');});
 })();
 </script>
+
+<!-- Current Training option 5: glass pill rows + badge shields (2027-01-02) -->
+<style>
+.hero-proof.training5{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(10,32,58,.82),rgba(5,18,36,.78))!important;border:1px solid rgba(34,211,238,.55)!important;border-radius:18px!important;box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10),0 0 26px rgba(34,211,238,.10)!important;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);padding:20px 22px 20px!important}
+.hero-proof.training5:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 160px at 18% -10%,rgba(34,211,238,.20),transparent 65%),linear-gradient(115deg,rgba(255,255,255,.08),transparent 38%);pointer-events:none}
+.training5-head{position:relative;text-align:center;margin:0 0 14px}
+.training5-kicker{color:#22d3ee;font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;margin:0 0 5px}
+.training5-title{color:#fff;font-size:21px;line-height:1.2;font-weight:800;margin:0}
+.training5-rule{width:54px;height:3px;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#38bdf8);margin:9px auto 0;box-shadow:0 0 12px rgba(34,211,238,.75)}
+.training5-rows{position:relative;display:flex;flex-direction:column;gap:10px}
+.training5-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:13px;padding:9px 16px 9px 10px;border-radius:999px;background:linear-gradient(120deg,rgba(17,55,96,.72),rgba(8,30,58,.66));border:1px solid rgba(56,189,248,.48);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 8px 20px rgba(0,0,0,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.training5-row:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 26px rgba(0,0,0,.30),0 0 18px rgba(34,211,238,.18)}
+.training5-badge{width:48px;height:48px;display:grid;place-items:center;filter:drop-shadow(0 0 9px rgba(34,211,238,.35))}
+.training5-badge svg{width:44px;height:44px;display:block}
+.training5-copy{min-width:0}
+.training5-copy h3{color:#fff;font-size:15.5px;line-height:1.25;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.training5-copy p{color:#b9d9ee;font-size:12.5px;line-height:1.35;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.training5-status{color:#67e8f9;border:1px solid rgba(34,211,238,.75);background:rgba(8,47,73,.55);border-radius:999px;padding:5px 10px;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+@media(max-width:560px){.hero-proof.training5{padding:18px 14px!important}.training5-row{grid-template-columns:42px minmax(0,1fr);gap:10px;padding:8px 13px 8px 8px;border-radius:28px}.training5-badge{width:42px;height:42px}.training5-badge svg{width:39px;height:39px}.training5-status{grid-column:2;justify-self:start;margin-top:-3px}.training5-copy h3{font-size:14.5px}.training5-copy p{font-size:11.5px;white-space:normal}}
+</style>
+<script>
+(function(){
+var panel=document.querySelector('.hero-proof');if(!panel||panel.classList.contains('training5'))return;
+function shield(icon){return '<span class="training5-badge" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3 40 8.5V22c0 10.6-6.7 18.6-16 23C14.7 40.6 8 32.6 8 22V8.5L24 3Z" fill="rgba(8,47,73,.88)" stroke="#22d3ee" stroke-width="2"/><path d="M24 7.2 36.4 11.4V22c0 8.4-5.1 14.8-12.4 18.6C16.7 36.8 11.6 30.4 11.6 22V11.4L24 7.2Z" stroke="rgba(103,232,249,.45)"/>'+icon+'</svg></span>';}
+var network='<g stroke="#a5f3fc" stroke-width="1.8" stroke-linecap="round"><path d="M24 19v6M17 28l5-3M31 28l-5-3"/><circle cx="24" cy="15.5" r="3.2" fill="#0e3a5c"/><circle cx="15.5" cy="30.5" r="3.2" fill="#0e3a5c"/><circle cx="32.5" cy="30.5" r="3.2" fill="#0e3a5c"/></g>';
+var eye='<g stroke="#a5f3fc" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 24s4.4-7 11-7 11 7 11 7-4.4 7-11 7-11-7-11-7Z" fill="rgba(14,58,92,.65)"/><circle cx="24" cy="24" r="3.6" fill="#22d3ee" stroke="none"/></g>';
+var lock='<g stroke="#a5f3fc" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 22v-3.5a5.5 5.5 0 0 1 11 0V22"/><rect x="16" y="22" width="16" height="12" rx="2.5" fill="rgba(14,58,92,.75)"/><circle cx="24" cy="27.2" r="1.7" fill="#22d3ee" stroke="none"/><path d="M24 28.6v2.2"/></g>';
+function row(icon,title,detail){return '<div class="training5-row">'+shield(icon)+'<div class="training5-copy"><h3>'+title+'</h3><p>'+detail+'</p></div><span class="training5-status">In Progress</span></div>';}
+panel.classList.add('training5');
+panel.setAttribute('aria-label','Current Training');
+panel.innerHTML='<div class="training5-head"><p class="training5-kicker">Current Training</p><h2 class="training5-title">Training in progress</h2><div class="training5-rule"></div></div><div class="training5-rows">'
++row(network,'CCNA Training','Nethome Solutions \u00b7 Sir Zahid Khan')
++row(eye,'SOC Analyst Training','Nethome Solutions \u00b7 Sir Amir Shahzad')
++row(lock,'CompTIA Security+','Certification preparation')
++'</div>';
+})();
+</script>
