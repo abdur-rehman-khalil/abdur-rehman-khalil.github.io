@@ -100,7 +100,7 @@ function init(){
  +'<figure class="pf-frame"><div class="pf-bar"><span class="pf-dot" style="background:#f87171"></span><span class="pf-dot" style="background:#fbbf24"></span><span class="pf-dot" style="background:#34d399"></span><span class="pf-url">abdur-rehman-khalil.github.io/home-soc-dashboard</span></div>'
  +'<img src="01_home_soc_dashboard_overview.jpg" alt="Home SOC Dashboard overview \u2014 live monitoring view"></figure>'
  +'<button class="pf-open" type="button">Open Project <span aria-hidden="true">\u2192</span></button></article>';
- if(host){host.replaceWith(wrap);}else{sec.appendChild(wrap);}Array.prototype.forEach.call(sec.children,function(c){if(c!==wrap&&/Live Case Study|One flagship build/.test(c.textContent||''))c.style.display='none';});
+ if(host){host.replaceWith(wrap);}else{sec.appendChild(wrap);}Array.prototype.forEach.call(sec.querySelectorAll('h2'),function(h){if(/Live Case Study/.test(h.textContent||'')){h.style.display='none';if(h.previousElementSibling)h.previousElementSibling.style.display='none';if(h.nextElementSibling)h.nextElementSibling.style.display='none';}});
  var modal=document.createElement('div');modal.className='pf-modal';modal.id='pfModal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Home SOC Dashboard and SOC Simulator project details');
  modal.innerHTML='<div class="pf-dialog"><button class="pf-close" type="button" aria-label="Close project">\u00d7</button>'
  +'<div class="pf-eyebrow"><span>Featured Project</span><span class="pf-live"><i></i>Live</span></div>'
