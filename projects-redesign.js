@@ -91,7 +91,7 @@ cleanLabels(document);
 function init(){
  var sec=document.getElementById('projects');if(!sec)return;
  var old=document.getElementById('prjModal');if(old)old.remove();
- var host=sec.querySelector('.prj-wrap')||sec.querySelector('.pf')||sec.querySelector('.grid')||sec.querySelector('.projects-grid');
+ var host=sec.querySelector('article')||sec.querySelector('.prj-wrap')||sec.querySelector('.pf')||sec.querySelector('.grid')||sec.querySelector('.projects-grid');
  var wrap=document.createElement('div');wrap.className='pf';
  wrap.innerHTML='<article class="pf-card">'
  +'<div class="pf-eyebrow"><span>Featured Project</span><span class="pf-live"><i></i>Live</span></div>'
@@ -100,14 +100,14 @@ function init(){
  +'<figure class="pf-frame"><div class="pf-bar"><span class="pf-dot" style="background:#f87171"></span><span class="pf-dot" style="background:#fbbf24"></span><span class="pf-dot" style="background:#34d399"></span><span class="pf-url">abdur-rehman-khalil.github.io/home-soc-dashboard</span></div>'
  +'<img src="01_home_soc_dashboard_overview.jpg" alt="Home SOC Dashboard overview \u2014 live monitoring view"></figure>'
  +'<button class="pf-open" type="button">Open Project <span aria-hidden="true">\u2192</span></button></article>';
- if(host){host.replaceWith(wrap);}else{sec.appendChild(wrap);}
+ if(host){host.replaceWith(wrap);}else{sec.appendChild(wrap);}Array.prototype.forEach.call(sec.children,function(c){if(c!==wrap&&/Live Case Study|One flagship build/.test(c.textContent||''))c.style.display='none';});
  var modal=document.createElement('div');modal.className='pf-modal';modal.id='pfModal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Home SOC Dashboard and SOC Simulator project details');
  modal.innerHTML='<div class="pf-dialog"><button class="pf-close" type="button" aria-label="Close project">\u00d7</button>'
  +'<div class="pf-eyebrow"><span>Featured Project</span><span class="pf-live"><i></i>Live</span></div>'
  +'<h3>Home SOC Dashboard &amp; SOC Simulator</h3>'
  +'<p class="pf-intro">A self-built, live SOC-style dashboard for my own home network and Windows PC, plus a SOC operations simulator for practising alert triage \u2014 built to learn how monitoring, detection and response actually fit together, end to end.</p>'
  +'<figure class="pf-hero"><img src="01_home_soc_dashboard_overview.jpg" alt="Home SOC Dashboard overview"></figure>'
- +'<div class="pf-stats"><div class="pf-stat"><b>2</b><span>Views \u2014 live + simulator</span></div><div class="pf-stat"><b>24h</b><span>Event history window</span></div><div class="pf-stat"><b>8</b><span>MITRE ATT&amp;CK techniques mapped</span></div><div class="pf-stat"><b>0</b><span>External dependencies</span></div></div>'
+ +'<div class="pf-stats"><div class="pf-stat"><b>100</b><span>Training incidents</span></div><div class="pf-stat"><b>5,052</b><span>Simulator assets</span></div><div class="pf-stat"><b>L1</b><span>Local AI triage</span></div><div class="pf-stat"><b>Triage\u2192Report</b><span>Full workflow</span></div></div>'
  +'<div class="pf-grid3">'
  +'<section class="pf-panel"><h4>Objective</h4><p>Build a working SOC-style view of my own systems \u2014 real Windows events, network and router visibility \u2014 and a safe simulator to practise triage, so the skills behind the dashboard are demonstrated, not just claimed.</p></section>'
  +'<section class="pf-panel"><h4>Problem</h4><p>Home networks and personal PCs generate security-relevant events that nobody watches: failed logons, new services, DNS and connection activity. Without collection and a clear view, there is nothing to triage \u2014 and no way to practise SOC workflow on real data.</p></section>'
