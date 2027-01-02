@@ -95,7 +95,7 @@ function fixAskArk(){
  var log=document.getElementById('chatLog');if(!log||log.dataset.labCountFixed)return;
  log.dataset.labCountFixed='1';
  function fix(){[].slice.call(log.querySelectorAll('*')).forEach(function(el){
-  if(el.children.length===0&&/Exactly three|three hands-on|3 labs/i.test(el.textContent)){
+  if(el.children.length===0&&/Exactly three|three hands-on|3 labs/i.test(el.textContent)){var p=el;for(var k=0;k<4&&p.parentElement&&p.parentElement!==log;k++){p=p.parentElement;if(/Lab 03/.test(p.textContent)&&p.textContent.length<2500)break;}el=p;
    el.textContent='Exactly four hands-on labs, all completed and documented with screenshots: Lab 01 Kali Linux Home Lab, Lab 02 Nmap Home Lab, Lab 03 Cisco Packet Tracer Lab, and Lab 04 Wireshark Home Lab. Open the Labs section and click Open Lab on any row for the full detail.';}});}
  new MutationObserver(fix).observe(log,{childList:true,subtree:true,characterData:true});fix();
 }
