@@ -82,7 +82,7 @@ function build(){
   '<div class="lab-box"><h4>Results</h4>'+l.results+'</div>'+
   '<div class="lab-box"><h4>Lesson Learned</h4>'+l.lesson+'</div>'+
   '<div class="lab-box"><h4>SOC Relevance</h4>'+l.soc+'</div>'+
-  '<div class="lab-box"><h4>Evidence and Links</h4>Full-size screenshots open in a new tab. The GitHub link below is the existing repository or profile link for this lab.</div>'+
+  '<div class="lab-box"><h4>Evidence and Links</h4>Click a screenshot or its caption to enlarge it here. The GitHub link below is the existing repository or profile link for this lab.</div>'+
   '</div><a class="lab-github" href="'+l.github+'" target="_blank" rel="noopener">View on GitHub &nearr;</a></div>';
   modal.classList.add('open');document.body.style.overflow='hidden';modal.scrollTop=0;
   modal.querySelector('.lab-close').addEventListener('click',close);}
