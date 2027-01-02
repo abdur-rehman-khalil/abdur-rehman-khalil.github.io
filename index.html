@@ -389,7 +389,7 @@
 .dot-list li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
 .soc-panel .dot-list li{color:#ecfdf5;font-size:15.5px;padding-top:11px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.18)}
 .soc-panel .dot-list li::before{top:calc(11px + .55em);background:#5eead4}
-.soc-panel .dot-list li:last-child{border-bottom:0}
+.soc-panel .dot-list li:last-child{border-bottom:0}.soc-panel{display:flex;flex-direction:column}.soc-panel .dot-list{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 .skills-side{display:grid;gap:14px}
 .skill-group{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px 22px;box-shadow:0 12px 30px -20px rgba(2,12,24,.25)}
 .skill-group h3{font-size:16.5px;font-weight:700;margin:0 0 4px}
@@ -1531,7 +1531,7 @@
   }
 
   /* target roles: one aligned professional panel, larger readable type */
-  .target-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  .target-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
     align-items:stretch;gap:0;margin-top:30px;padding:16px 18px 18px;
     background:linear-gradient(150deg,rgba(13,54,94,.88),rgba(6,28,52,.82));
     border:1px solid rgba(56,189,248,.48);border-radius:18px;
@@ -1841,14 +1841,14 @@
   <div class="hero" id="about">
     <div class="hero-grid">
       <div class="hero-copy">
-        <span class="status-row"><span class="status"><span class="dot"></span> Open to SOC Analyst opportunities</span></span>
+        <span class="status-row"><span class="status"><span class="dot"></span> open to SOC Analyst • Cybersecurity Analyst opportunities</span></span>
         <h1>Abdur Rehman <span class="name-2">Khalil</span> <span class="role">Aspiring SOC Analyst | Aspiring Cybersecurity Analyst <span class="role-sep" aria-hidden="true">|</span> <span class="role-bg">HR Operations Background</span></span></h1>
         <p class="sub">After <strong>over three years in HR Operations at PTCL (Sep 2023–Dec 2026)</strong>, I have moved into cybersecurity training — building real networking foundations first, one hands-on lab at a time. The projects and credentials below show the work in progress.</p>
-        <div class="target-roles" aria-label="Target roles: SOC Analyst Trainee, Junior SOC Analyst, Cybersecurity Intern">
+        <div class="target-roles" aria-label="Target roles: SOC Analyst • Cybersecurity Analyst">
           <span class="target-label">Target roles</span>
-          <span class="target-role">SOC Analyst Trainee</span>
-          <span class="target-role">Junior SOC Analyst</span>
-          <span class="target-role">Cybersecurity Intern</span>
+          <span class="target-role">SOC Analyst</span>
+          <span class="target-role">Cybersecurity Analyst</span>
+          
         </div>
         <div class="hero-cta">
           <a class="btn btn-cv-hero" href="Abdur_Rehman_Khalil_CV.pdf" download="Abdur_Rehman_Khalil_CV.pdf" type="application/pdf" data-cv-download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>Download CV (PDF)</a>
@@ -2107,7 +2107,7 @@ win-server\admin</pre>
       <div class="jitem next">
         <span class="when">Next</span>
         <h3>First SOC Analyst role</h3>
-        <p>Targeting a junior SOC Analyst position — ideally in the Gulf — where networking foundations, lab discipline and operations experience combine.</p>
+        <p>Targeting a Cybersecurity Analyst position — ideally in the Gulf — where networking foundations, lab discipline and operations experience combine.</p>
       </div>
     </div>
     <div class="cols edu-merged" id="experience">
@@ -2144,7 +2144,7 @@ win-server\admin</pre>
 </section>
 
 <!-- CONTACT -->
-  <section class="c7" id="contact"><div class="wrap c7-wrap"><div><p class="c7-eyebrow">GET IN TOUCH</p><h2>Contact</h2><p class="c7-roles">Interested in <strong>SOC Analyst Trainee</strong>, <strong>Junior SOC Analyst</strong>, or <strong>Cybersecurity Intern</strong> roles — and open to mentorship.</p><ul class="c7-meta"><li>Peshawar, Pakistan</li><li>Aspiring SOC Analyst</li><li>Aspiring Cybersecurity Analyst</li><li>HR Operations Background</li></ul><span class="c7-open"><i aria-hidden="true"></i>Open to opportunities</span></div><ul class="c7-actions" aria-label="Contact actions"><li><a class="c7-btn" href="mailto:rehmankhankhalilets1@gmail.com" aria-label="Email Abdur Rehman Khalil at rehmankhankhalilets1@gmail.com"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="c7-txt"><span class="c7-name">Email</span><span class="c7-sub">rehmankhankhalilets1@gmail.com</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li><li><a class="c7-btn" href="https://wa.me/923339987901?text=Hello%20Abdur%20Rehman%20Khalil%2C%20I%20visited%20your%20portfolio%20website%20and%20would%20like%20to%20talk%20about%20a%20SOC%20opportunity." target="_blank" rel="noopener" aria-label="Chat with Abdur Rehman Khalil on WhatsApp"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.6 7.1c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.6 2 2.7 2.5l.6-.6c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.6v.6c0 .6-.5 1.1-1.1 1C11.3 14.3 8.2 11.2 7.8 7.4c0-.1.3-.2.8-.3z"/></svg></span><span class="c7-txt"><span class="c7-name">WhatsApp</span><span class="c7-sub">Chat now</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li><li><a class="c7-btn" href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/" target="_blank" rel="noopener" aria-label="Abdur Rehman Khalil on LinkedIn"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0a66c2"/><text x="12" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">in</text></svg></span><span class="c7-txt"><span class="c7-name">LinkedIn</span><span class="c7-sub">Connect</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li><li><a class="c7-btn" href="https://github.com/abdur-rehman-khalil" target="_blank" rel="noopener" aria-label="Abdur Rehman Khalil on GitHub"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="#111827" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span><span class="c7-txt"><span class="c7-name">GitHub</span><span class="c7-sub">View profile</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li><li><a class="c7-btn c7-cv" href="Abdur_Rehman_Khalil_CV.pdf" download="Abdur_Rehman_Khalil_CV.pdf" type="application/pdf" data-cv-download aria-label="Download CV as PDF"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#075985" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 10 6 6 6-6"/><path d="M4 21h16"/></svg></span><span class="c7-txt"><span class="c7-name">Download CV</span><span class="c7-sub">PDF</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li></ul></div></section>
+  <section class="c7" id="contact"><div class="wrap c7-wrap"><div><p class="c7-eyebrow">GET IN TOUCH</p><h2>Contact</h2><p class="c7-roles">Interested in <strong>SOC Analyst</strong> • <strong>Cybersecurity Analyst</strong> roles — and open to mentorship.</p><ul class="c7-meta"><li>Peshawar, Pakistan</li><li>Aspiring SOC Analyst</li><li>Aspiring Cybersecurity Analyst</li><li>HR Operations Background</li></ul><span class="c7-open"><i aria-hidden="true"></i>Open to opportunities</span></div><ul class="c7-actions" aria-label="Contact actions"><li><a class="c7-btn" href="mailto:rehmankhankhalilets1@gmail.com" aria-label="Email Abdur Rehman Khalil at rehmankhankhalilets1@gmail.com"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="c7-txt"><span class="c7-name">Email</span><span class="c7-sub">rehmankhankhalilets1@gmail.com</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li><li><a class="c7-btn" href="https://wa.me/923339987901?text=Hello%20Abdur%20Rehman%20Khalil%2C%20I%20visited%20your%20portfolio%20website%20and%20would%20like%20to%20talk%20about%20a%20SOC%20opportunity." target="_blank" rel="noopener" aria-label="Chat with Abdur Rehman Khalil on WhatsApp"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.6 7.1c.2-.4.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.6 2 2.7 2.5l.6-.6c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.6v.6c0 .6-.5 1.1-1.1 1C11.3 14.3 8.2 11.2 7.8 7.4c0-.1.3-.2.8-.3z"/></svg></span><span class="c7-txt"><span class="c7-name">WhatsApp</span><span class="c7-sub">Chat now</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li><li><a class="c7-btn" href="https://www.linkedin.com/in/abdur-rehman-khalil-885099283/" target="_blank" rel="noopener" aria-label="Abdur Rehman Khalil on LinkedIn"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0a66c2"/><text x="12" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">in</text></svg></span><span class="c7-txt"><span class="c7-name">LinkedIn</span><span class="c7-sub">Connect</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li><li><a class="c7-btn" href="https://github.com/abdur-rehman-khalil" target="_blank" rel="noopener" aria-label="Abdur Rehman Khalil on GitHub"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="#111827" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></span><span class="c7-txt"><span class="c7-name">GitHub</span><span class="c7-sub">View profile</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li><li><a class="c7-btn c7-cv" href="Abdur_Rehman_Khalil_CV.pdf" download="Abdur_Rehman_Khalil_CV.pdf" type="application/pdf" data-cv-download aria-label="Download CV as PDF"><span class="c7-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#075985" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 10 6 6 6-6"/><path d="M4 21h16"/></svg></span><span class="c7-txt"><span class="c7-name">Download CV</span><span class="c7-sub">PDF</span></span><span class="c7-arrow" aria-hidden="true">›</span></a></li></ul></div></section>
 </main>
 
 <footer class="rich">
@@ -2378,7 +2378,7 @@ win-server\admin</pre>
       { keys: ['certification', 'certificate', 'credential', 'badge', 'earned', 'qualified', 'qualification'],
         html: '<p><strong>Earned (4 credentials):</strong></p><ul>' +
           '<li>Introduction to Cybersecurity \u2014 Cisco, verified on Credly</li>' +
-          '<li>Getting Started with Cisco Packet Tracer \u2014 Cisco certificate, verifiable on LinkedIn</li><li>Networking Basics \u2014 Cisco, verified on Credly</li><li>AI Infrastructure and Operations Fundamentals \u2014 NVIDIA, verified on Credly</li></ul>' +
+          '<li>Getting Started with Cisco Packet Tracer \u2014 Cisco certificate, verifiable on LinkedIn</li><li>Networking Basics \u2014 Cisco, verified on Credly</li><li>NVIDIA AI for All — verified on LinkedIn</li></ul>' +
           '<p><strong>In progress, not yet earned:</strong> CCNA training, CEH through Cisco with hands-on practical practice at Nethome Solutions, and SOC Analyst training at Nethome Solutions.</p>' +
           actions([['Verify on Credly', credly, ext], ['See all credentials', '#credentials']]) },
       { keys: ['in progress', 'currently studying', 'currently learning', 'studying now', 'training'],
@@ -2409,8 +2409,8 @@ win-server\admin</pre>
         html: '<p><strong>MBA</strong>, University of Peshawar (2024\u20132026), and <strong>BBA (Hons)</strong> with HR specialisation, University of Peshawar (2019\u20132023).</p>' +
           actions([['Education', '#experience']]) },
       { keys: ['hire', 'hiring', 'job', 'role', 'roles', 'available', 'availability', 'opportunit', 'intern', 'trainee', 'junior soc', 'open to work', 'naukri', 'apply'],
-        html: '<p>Yes \u2014 he is <strong>open to SOC Analyst opportunities</strong>. His target roles are:</p><ul>' +
-          '<li>SOC Analyst Trainee</li><li>Junior SOC Analyst</li><li>Cybersecurity Intern</li></ul>' +
+        html: '<p>Yes \u2014 he is <strong>open to SOC Analyst • Cybersecurity Analyst opportunities</strong>. His target roles are:</p><ul>' +
+          '<li>SOC Analyst</li><li>Cybersecurity Analyst</li></ul>' +
           '<p>His goal is a first SOC role in the Gulf region.</p>' +
           actions([['Email him', 'mailto:' + email], ['Download CV', cvHref, 'download="Abdur_Rehman_Khalil_CV.pdf" type="application/pdf"'], ['LinkedIn', linkedin, ext]]) },
       { keys: ['salary', 'pay', 'compensation', 'expected package'],
@@ -2437,7 +2437,7 @@ win-server\admin</pre>
         html: '<p>His roadmap, in order:</p><ul>' +
           '<li><strong>Now:</strong> networking depth (CCNA training) and daily Linux practice</li>' +
           '<li><strong>In progress:</strong> SOC fundamentals \u2014 alert triage, log analysis, incident handling</li>' +
-          '<li><strong>Later:</strong> complete CEH, then CompTIA Security+, and junior SOC applications in the Gulf</li></ul>' +
+          '<li><strong>Later:</strong> complete CEH, then CompTIA Security+, and SOC Analyst • Cybersecurity Analyst applications in the Gulf</li></ul>' +
           actions([['See skills', '#skills']]) },
       { keys: ['who is', 'about him', 'about abdul', 'about abdur', 'introduce', 'summary', 'profile', 'who are you'],
         html: '<p><strong>Abdur Rehman Khalil</strong> is an <strong>Aspiring SOC Analyst | Aspiring Cybersecurity Analyst</strong>.</p><p>After over three years in HR Operations at PTCL (Sep 2023\u2013Dec 2026), he moved into cybersecurity training \u2014 CCNA, CEH through Cisco with hands-on practical practice at Nethome Solutions, and SOC Analyst training \u2014 building real networking foundations first, one hands-on lab at a time.</p>' +
@@ -3086,7 +3086,7 @@ var rows=[
 ["02","Sep 2023 – Dec 2026","Supervisor HR Operations, PTCL","Supervised HR operations at PTCL in Peshawar, handling records, people processes, and day-to-day operational coordination."],
 ["03","2024 – 2026","MBA, Virtual University","Master of Business Administration with an HR specialisation, completed alongside full-time work."],
 ["04","Dec 2026 – Present","Cybersecurity training, Nethome Institute","Current training at Nethome Institute, Peshawar — SOC fundamentals, networking, SIEM, and incident response."],
-["05","Next","First SOC Analyst role — Pakistan &amp; Gulf","Targeting a junior SOC Analyst role in Pakistan and the Gulf — ready to bring HR operations discipline to security monitoring, triage, and clear reporting."]
+["05","Next","First SOC Analyst role — Pakistan &amp; Gulf","Targeting a Cybersecurity Analyst role in Pakistan and the Gulf — ready to bring HR operations discipline to security monitoring, triage, and clear reporting."]
 ];
 var h="<span id=\"experience\"></span><div class=\"jl\" role=\"list\" aria-label=\"Journey from 2019 to SOC\">";
 rows.forEach(function(r,i){h+="<article class=\"jl-row"+(i===4?" jl-next":"")+"\" role=\"listitem\"><div class=\"jl-num\" aria-hidden=\"true\">"+r[0]+"</div><div><span class=\"jl-date\">"+r[1]+"</span><h3 class=\"jl-title\">"+r[2]+"</h3></div><p class=\"jl-desc\">"+r[3]+"</p></article>";});
@@ -3130,7 +3130,7 @@ var rows=[
 ["02","Sep 2023 \u2013 Dec 2026","Supervisor, HR Operations","PTCL \u00b7 Peshawar","Over three years running HR operations: process discipline, documentation, coordination and accountability at scale."],
 ["03","2024 \u2013 2026","MBA \u2014 HR Specialisation","University of Peshawar","Master of Business Administration in Human Resources completed alongside professional work \u2014 management and operations depth."],
 ["04","Dec 2026 \u2013 Present","Current Training","Nethome Solutions","CCNA with Sir Zahid Khan, SOC Analyst training with Sir Amir Shahzad, CEH through Cisco with practical practice."],
-["05","Next","First SOC Analyst Role","Pakistan &amp; Gulf","Targeting a junior SOC Analyst position \u2014 ideally in the Gulf \u2014 where networking foundations, lab discipline and operations experience combine."]
+["05","Next","First SOC Analyst Role","Pakistan &amp; Gulf","Targeting a Cybersecurity Analyst position \u2014 ideally in the Gulf \u2014 where networking foundations, lab discipline and operations experience combine."]
 ];
 var h='<span id="experience"></span><div class="j4"><div class="j4-head"><div><span class="j4-eyebrow">The Journey</span><h2>From HR Operations to the SOC</h2></div><span class="j4-range">2019 \u2192 SOC</span></div><div class="j4-rows" role="list" aria-label="Journey from 2019 to SOC">';
 rows.forEach(function(r,i){h+='<article class="j4-row'+(i===4?' j4-next':'')+'" role="listitem"><div class="j4-num" aria-hidden="true">'+r[0]+'</div><div><span class="j4-date">'+r[1]+'</span><h3 class="j4-title">'+r[2]+'</h3><p class="j4-sub">'+r[3]+'</p></div><p class="j4-desc">'+r[4]+'</p></article>';});
