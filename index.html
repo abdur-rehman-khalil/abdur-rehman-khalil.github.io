@@ -3198,8 +3198,8 @@ if(cred.textContent.indexOf('Fortinet Cybersecurity and Cloud Fundamentals')>-1)
 var earned=cred.querySelectorAll('.spot-earned');if(!earned.length)return;
 var grid=earned[0].parentNode;grid.classList.add('fortinet-earned-grid');
 var card=earned[0].cloneNode(true);card.removeAttribute('style');
-var media=card.querySelector('.spot-badge');if(media){media.style.background='#fff';media.style.overflow='hidden';}
-if(media){media.innerHTML='<img src="image-7e727793.png" alt="Fortinet Cybersecurity and Cloud Fundamentals 1.0 NSE1 badge" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:14px;background:#fff;padding:4px;box-sizing:border-box">';}
+var media=card.querySelector('.spot-badge');
+if(media){media.innerHTML='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h9.5a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 5.7 10 4.2 4.2 0 0 0 7 18z"/><path d="m9.3 13.6 2 2 3.7-3.9"/></svg>';}
 var h=card.querySelector('h3');if(h)h.textContent='Fortinet Cybersecurity and Cloud Fundamentals 1.0';
 var iss=card.querySelector('.spot-issuer');if(iss)iss.textContent='Fortinet \u00b7 NSE1';
 var pill=card.querySelector('.spot-earned-pill');if(pill)pill.textContent='\u2713 EARNED';
