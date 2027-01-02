@@ -55,7 +55,7 @@ function build(){
  var main=[kali[0],'02_network_and_router_scan.jpg',packet[0],'02_icmp.jpg'];
  var style=document.createElement('style');style.textContent=CSS;document.head.appendChild(style);
  var head=document.querySelector('#labs .sec-head');
- if(head){var tag=head.querySelector('.sec-tag'),h=head.querySelector('h2'),intro=head.querySelector('.sec-intro');
+ if(head){var tag=head.querySelector('.tag,.sec-tag'),h=head.querySelector('h2'),intro=head.querySelector('.sec-intro,p');
   if(tag)tag.textContent='HANDS-ON PRACTICE';
   if(h)h.textContent='Security Labs';
   if(intro)intro.textContent='Four hands-on labs completed on my own systems and home network. Open a lab to see the objective, screenshots, commands, results, and SOC relevance.';}
