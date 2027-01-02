@@ -2376,7 +2376,7 @@ win-server\admin</pre>
         html: '<p><strong>Earned:</strong> Networking Basics from Cisco Networking Academy, verified on Credly.</p>' +
           actions([['See credentials', '#credentials']]) },
       { keys: ['certification', 'certificate', 'credential', 'badge', 'earned', 'qualified', 'qualification'],
-        html: '<p><strong>Earned (4 credentials):</strong></p><ul>' +
+        html: '<p><strong>Earned (5 credentials):</strong></p><ul><li><strong>Fortinet Cybersecurity and Cloud Fundamentals 1.0 (NSE1)</strong> — Fortinet</li>' +
           '<li>Introduction to Cybersecurity \u2014 Cisco, verified on Credly</li>' +
           '<li>Getting Started with Cisco Packet Tracer \u2014 Cisco certificate, verifiable on LinkedIn</li><li>Networking Basics \u2014 Cisco, verified on Credly</li><li>NVIDIA AI for All — verified on LinkedIn</li></ul>' +
           '<p><strong>In progress, not yet earned:</strong> CCNA training, CEH through Cisco with hands-on practical practice at Nethome Solutions, and SOC Analyst training at Nethome Solutions.</p>' +
@@ -2677,10 +2677,10 @@ var hero=$('section'); if(hero&&!hero.id)hero.id='about';
 var cv=$('a[href$=".pdf"]'); var cvHref=cv?cv.getAttribute('href'):'#contact';
 var navHtml='<a href="#top">Home</a><a href="#about">About</a><a href="#credentials">Certifications</a><a href="#projects">Projects</a><a href="#labs">Labs</a><a href="#contact">Contact</a><a class="btn-cv-nav" href="'+cvHref+'" download>Download CV (PDF)</a>';
 $$('header nav, #mobileNav').forEach(function(n){n.innerHTML=navHtml});
-$$('a').forEach(function(a){if(a.textContent.indexOf('3 Cisco credentials earned')>-1)a.textContent='\u2713 4 credentials earned \u2192'});
+$$('a').forEach(function(a){if(a.textContent.indexOf('3 Cisco credentials earned')>-1)a.textContent='\u2713 5 credentials earned \u2192'});
 var cred=document.getElementById('credentials');
 if(cred){var h2=$('h2',cred); if(h2)h2.textContent='Certifications';
-var intro=$('.sec-head p',cred); if(intro)intro.textContent='Earned credentials from Cisco Networking Academy and NVIDIA, plus the certifications I am working towards next.';
+var intro=$('.sec-head p',cred); if(intro)intro.textContent='Earned credentials from Fortinet, Cisco Networking Academy and NVIDIA, plus the certifications I am working towards next.';
 var earned=$$('.spot-earned',cred);
 if(earned.length&&!cred.textContent.match(/NVIDIA AI for All/)){var card=earned[earned.length-1].cloneNode(true);
 var t=$('h3',card); if(t)t.textContent='NVIDIA AI for All';
@@ -3188,3 +3188,24 @@ var first=c.querySelector('.lab-pro-links .lab-pro-link');if(first)first.classLi
 
 <!-- Final approved Project design + picture lightbox (2027-01-02) -->
 <script src="projects-redesign.js?v=final-20270102g"></script>
+
+<!-- Fortinet NSE1 earned credential (2027-01-02) -->
+<style>@media(min-width:1101px){.fortinet-earned-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}.fortinet-earned-grid>*{grid-column:span 2}.fortinet-earned-grid>*:nth-child(4){grid-column:2/span 2}.fortinet-earned-grid>*:nth-child(5){grid-column:4/span 2}}</style>
+<script>
+(function(){
+var cred=document.getElementById('credentials');if(!cred)return;
+if(cred.textContent.indexOf('Fortinet Cybersecurity and Cloud Fundamentals')>-1)return;
+var earned=cred.querySelectorAll('.spot-earned');if(!earned.length)return;
+var grid=earned[0].parentNode;grid.classList.add('fortinet-earned-grid');
+var card=earned[0].cloneNode(true);card.removeAttribute('style');
+var media=card.querySelector('.spot-media');
+if(media){media.innerHTML='<img src="image-7e727793.png" alt="Fortinet Cybersecurity and Cloud Fundamentals 1.0 NSE1 badge" style="width:96px;height:96px;object-fit:contain;display:block;border-radius:18px;background:#fff;padding:6px;box-sizing:border-box"><span class="spot-badge">\u2713 EARNED</span>';}
+var h=card.querySelector('h3');if(h)h.textContent='Fortinet Cybersecurity and Cloud Fundamentals 1.0';
+var iss=card.querySelector('.spot-issuer');if(iss)iss.textContent='Fortinet \u00b7 NSE1';
+var badge=card.querySelector('.spot-badge');if(badge)badge.textContent='\u2713 EARNED';
+var lk=card.querySelector('a.spot-link')||card.querySelector('a');
+if(lk){lk.href='1093525037AR.pdf';lk.target='_blank';lk.rel='noopener';lk.textContent='View Certificate';lk.setAttribute('aria-label','View the Fortinet Cybersecurity and Cloud Fundamentals 1.0 NSE1 certificate PDF');}
+grid.insertBefore(card,grid.firstChild);
+document.querySelectorAll('a').forEach(function(a){if(a.textContent.indexOf('4 credentials')>-1)a.textContent=a.textContent.replace('4 credentials','5 credentials');});
+})();
+</script>
